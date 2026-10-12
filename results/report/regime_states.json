@@ -1,0 +1,66 @@
+[
+{
+"state": "bear=False",
+"months": 249,
+"decile_active_pm": 0.006419010679602519,
+"decile_t": 3.671193488375747,
+"top5_active_pm": 0.026749006104873265,
+"top5_t": 3.428001791349349
+},
+{
+"state": "bear=True",
+"months": 59,
+"decile_active_pm": -0.002932529785868782,
+"decile_t": -0.5175979587655372,
+"top5_active_pm": -0.011963689022166072,
+"top5_t": -1.0936340536572435
+},
+{
+"state": "mkt_vol_tercile=low",
+"months": 103,
+"decile_active_pm": 0.001351430621899101,
+"decile_t": 0.5910233792573217,
+"top5_active_pm": 0.007949525832512279,
+"top5_t": 0.8862832876880862
+},
+{
+"state": "mkt_vol_tercile=mid",
+"months": 102,
+"decile_active_pm": 0.008936323533725416,
+"decile_t": 2.915023287146101,
+"top5_active_pm": 0.027545997557148462,
+"top5_t": 2.3618599558751985
+},
+{
+"state": "mkt_vol_tercile=high",
+"months": 103,
+"decile_active_pm": 0.0036370101685356234,
+"decile_t": 0.9144274966573936,
+"top5_active_pm": 0.02258399957502657,
+"top5_t": 1.629051872188347
+},
+{
+"state": "mom_vol_tercile=low",
+"months": 101,
+"decile_active_pm": 0.00931230854319988,
+"decile_t": 3.059676792411368,
+"top5_active_pm": 0.04000610215095754,
+"top5_t": 3.1283653101506523
+},
+{
+"state": "mom_vol_tercile=mid",
+"months": 100,
+"decile_active_pm": 0.0038743966381414117,
+"decile_t": 1.4206144929158029,
+"top5_active_pm": 0.012277715080694328,
+"top5_t": 1.1933050331119186
+},
+{
+"state": "mom_vol_tercile=high",
+"months": 101,
+"decile_active_pm": 0.000318433096109269,
+"decile_t": 0.0989136207261378,
+"top5_active_pm": 0.006207865253799992,
+"top5_t": 0.5056386075014735
+}
+]

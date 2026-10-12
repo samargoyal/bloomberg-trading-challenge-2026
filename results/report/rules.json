@@ -1,0 +1,56 @@
+[
+{
+"item": "capital",
+"label": "Virtual capital",
+"value": 1000000,
+"unit": "USD"
+},
+{
+"item": "max_position",
+"label": "Max per company",
+"value": 200000,
+"unit": "USD"
+},
+{
+"item": "max_position_pct",
+"label": "Max per company",
+"value": 0.2,
+"unit": "share"
+},
+{
+"item": "min_names",
+"label": "Fewest names to be fully invested",
+"value": 5,
+"unit": "stocks"
+},
+{
+"item": "start",
+"label": "Trading starts",
+"value": "2026-10-12",
+"unit": "date"
+},
+{
+"item": "end",
+"label": "Last trading day",
+"value": "2026-11-13",
+"unit": "date"
+},
+{
+"item": "trading_days",
+"label": "Trading days",
+"value": 25,
+"unit": "days"
+},
+{
+"item": "teams_last_year",
+"label": "Teams last year",
+"value": 2600,
+"unit": "teams"
+},
+{
+"item": "universe",
+"label": "WLS members",
+"value": 10424,
+"unit": "stocks"
+}
+]

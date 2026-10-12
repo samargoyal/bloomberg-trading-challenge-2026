@@ -1,0 +1,66 @@
+{
+ "choice": "V2 larger model",
+ "contests": {
+  "2023": {
+   "rel": 0.42765713821400064,
+   "abs": 0.47039123682256734,
+   "top3_needed": 0.321,
+   "winner": 0.637,
+   "top3": true,
+   "days": 25
+  },
+  "2024": {
+   "rel": 4.51077150522002,
+   "abs": 4.498591530151938,
+   "top3_needed": 1.011,
+   "winner": 1.677,
+   "top3": true,
+   "days": 25
+  },
+  "2025": {
+   "rel": 0.8941009796692532,
+   "abs": 0.8969410566343505,
+   "top3_needed": 1.188,
+   "winner": 4.104,
+   "top3": false,
+   "days": 25
+  }
+ },
+ "random_test": {
+  "p_random": 0.000999000999000999,
+  "random_mean_daily_active": -0.0028194678723627836,
+  "contest": {
+   "2023": {
+    "random_median": -0.131509467407938,
+    "random_p_top3": 0.0
+   },
+   "2024": {
+    "random_median": -0.0297312821736187,
+    "random_p_top3": 0.0
+   },
+   "2025": {
+    "random_median": -0.08585197260073779,
+    "random_p_top3": 0.0
+   }
+  }
+ },
+ "deflated_sharpe": {
+  "sr_month": 0.6240296685925986,
+  "sr_annual": 2.1617021828654983,
+  "sr0_month": 0.006920572660776737,
+  "dsr": 1.0,
+  "n_trials": 35,
+  "T": 3463
+ },
+ "bootstrap_all": {
+  "p": 0.0,
+  "ci_lo": 0.014625360736892799,
+  "ci_hi": 0.018298567668408726
+ },
+ "bootstrap_holdout": {
+  "p": 0.0,
+  "ci_lo": 0.01925743136216702,
+  "ci_hi": 0.02701954073661356
+ },
+ "p_holdout_NW": 2.792269219211738e-57
+}

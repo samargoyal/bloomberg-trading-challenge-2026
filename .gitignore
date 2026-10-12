@@ -1,0 +1,20 @@
+# Bloomberg material not for redistribution
+*.pdf
+*.xlsx
+*.xls
+
+# Price data (rebuilt by the scripts, ~1.2 GB)
+data/
+
+# Large intermediate results and per-day state
+results/*.parquet
+results/leaky_*
+results/live_state_*.json
+results/*.log
+results/raw_*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+results/*.err

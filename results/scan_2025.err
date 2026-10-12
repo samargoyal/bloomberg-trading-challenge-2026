@@ -1,0 +1,570 @@
+$SPCX: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+15 Failed downloads:
+['PM', 'WELL', 'WMT', 'MS', 'PG', 'ADP', 'NOVO-B.CO', 'JCI', 'OR.PA', 'BP.L', 'RIO.L', '8316.T', 'DHR', 'GILD']: TypeError("'NoneType' object is not subscriptable")
+['SPCX']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: NDA.HE"}}}
+$NDA.HE: possibly delisted; no timezone found
+$VYLR: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$WBD: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+
+31 Failed downloads:
+['9983.T', 'CSL.AX', 'MSTR', '7741.T', '3988.HK', 'HONA', 'BN.TO', 'PCAR', 'BSX', 'WMB', 'NTRA', 'OKE', 'ENEL.MI', 'INVE-B.ST', 'AAL.L', 'G.MI', '7011.T', 'CL', 'ECL', 'TRP.TO', 'GWW', 'WES.AX', 'VOLV-B.ST', '1299.HK', 'URI', '600519.SS', 'SHW', 'AFL']: TypeError("'NoneType' object is not subscriptable")
+['NDA.HE']: possibly delisted; no timezone found
+['VYLR']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['WBD']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$SUNB: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+39 Failed downloads:
+['2345.TW', 'PRU.L', 'PEG', 'FLEX', '105560.KS', '6160.HK', 'TEVA.TA', 'ON', '0992.HK', 'FERG', '2881.TW', 'ACGL', '6971.T', 'HBAN', '600036.SS', 'SYY', 'RKT.L', 'ROP', 'IBKR', 'SGO.PA', 'TWLO', 'SE', '8630.T', '9434.T', 'P', 'ASSA-B.ST', '6146.T', 'DANSKE.CO', 'EQNR.OL', '055550.KS', 'PRY.MI', '6723.T', '8308.T', 'WCN.TO', 'MTD', 'GALD.SW', 'WAT', 'IFC.TO']: TypeError("'NoneType' object is not subscriptable")
+['SUNB']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: GMA-B.CO"}}}
+$GMA-B.CO: possibly delisted; no timezone found
+
+43 Failed downloads:
+['LDO.MI', '9020.T', 'PKO.WA', '2360.TW', 'K.TO', '6902.T', 'FTS.TO', '0857.HK', 'VICI', 'NSIS-B.CO', 'MDB', 'XPO', '2899.HK', 'FE', 'ATI', 'VIE.PA', 'HSY', 'UCB.BR', 'DOV', 'GFNORTEO.MX', 'FSR.JO', 'DTG.DE', '300502.SZ', 'EIX', '8802.T', 'PCG', 'CBOE', '688041.SS', 'MT.AS', '4543.T', 'XYL', 'NST.AX', 'CASY', 'VLTO', 'SMCI', 'THC', 'CPNG', 'PPL', 'BAP', 'CTSH', '3382.T', 'IHG.L']: TypeError("'NoneType' object is not subscriptable")
+['GMA-B.CO']: possibly delisted; no timezone found
+$ALF-A.ST: possibly delisted; no timezone found
+$MDLN: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '5274.TW' reason: Failed to perform, curl: (28) Connection timed out after 10008 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$5274.TW: possibly delisted; no timezone found
+
+36 Failed downloads:
+['PE&OLES.MX', '028260.KS', '7936.T', 'STZ', '4307.T', 'WSP.TO', 'GPC', '035420.KS', 'BT-A.L', '9503.T', '9101.T', '3231.TW', 'VOW3.DE', 'TLN', 'ZBRA', 'DOW', 'HNR1.DE', 'HBAN.SW', 'NVR', 'APA', 'SOFI', 'GIS', 'TOU.TO', 'BBAS3.SA', 'BBY', 'PAAS.TO', '601328.SS', 'ACA.PA', 'CMS', '1605.T', 'NTNX', 'EWBC', 'KER.PA']: TypeError("'NoneType' object is not subscriptable")
+['ALF-A.ST', '5274.TW']: possibly delisted; no timezone found
+['MDLN']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '6274.TW' reason: Failed to perform, curl: (28) Connection timed out after 10014 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6274.TW: possibly delisted; no timezone found
+$FDXF: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '6223.TW' reason: Failed to perform, curl: (28) Connection timed out after 10004 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6223.TW: possibly delisted; no timezone found
+
+32 Failed downloads:
+['DSCT.TA', 'ADM.L', 'TW', '7733.T', 'PEN', 'ARW', 'S32.AX', 'LDOS', 'TYL', '0386.HK', 'MAERSK-A.CO', 'RNR', 'TRI.TO', 'SWK', '9104.T', 'TLS.AX', '3407.T', 'HEN3.DE', 'AGI.TO', '8830.T', '600030.SS', 'PEO.WA', '2892.TW', 'IAG.AX', 'SVT.L', 'IVZ', 'EMBJ3.SA', '600183.SS', '034730.KS']: TypeError("'NoneType' object is not subscriptable")
+['6274.TW', '6223.TW']: possibly delisted; no timezone found
+['FDXF']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$8299.TW: possibly delisted; no timezone found
+$TELI-A.ST: possibly delisted; no timezone found
+
+45 Failed downloads:
+['DAR', 'NHY.OL', 'W', 'ABG.JO', 'FNF', 'TECH', '0006.HK', '2513.HK', 'PSON.L', '2423.HK', '002916.SZ', '1378.HK', 'FHN', 'GALP.LS', '601088.SS', 'AVTR', 'TXG', 'ELS', 'RGEN', 'LFUS', 'HUT.TO', 'PZU.WA', 'FLUT', 'QXO', 'SSB', 'MONC.MI', '8331.T', '6963.T', 'CNH', '0003.HK', 'UDR', 'IT', 'ADVANC.BK', 'SGE.L', 'SF', 'HII', 'HUBS', 'TXRH', 'GEN', 'MZTF.TA', '267260.KS', 'SOL.AX', '8046.TW']: TypeError("'NoneType' object is not subscriptable")
+['8299.TW', 'TELI-A.ST']: possibly delisted; no timezone found
+$6488.TW: possibly delisted; no timezone found
+$BEZ.L: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759273200, endDate = 1763596800")
+$PNDOR-A.CO: possibly delisted; no timezone found
+$ALSYD-B.CO: possibly delisted; no timezone found
+$3081.TW: possibly delisted; no timezone found
+
+48 Failed downloads:
+['QRVO', 'RRC', 'ONB', 'LYC.AX', '017670.KS', 'UAL', 'CART', 'R', '6869.HK', '300408.SZ', 'UHS', 'PSKY', 'TEL.OL', 'AVT', 'BAH', 'VOYA', '033780.KS', '010120.KS', 'HAR.JO', 'LPP.WA', 'NYT', 'TTC', 'ASX.AX', 'FDS', 'RBI.VI', 'GMED', 'ENEV3.SA', '010140.KS', 'EPI-B.ST', 'EAT', 'SHP.JO', 'AG.TO', '9633.HK', 'ARWR', 'LHA.DE', '601601.SS', 'DSY.JO', 'AIA.NZ', '8354.T', '601919.SS', '5706.T', 'FME.DE', 'ACLN.SW']: TypeError("'NoneType' object is not subscriptable")
+['6488.TW', 'PNDOR-A.CO', 'ALSYD-B.CO', '3081.TW']: possibly delisted; no timezone found
+['BEZ.L']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759273200, endDate = 1763596800")
+$FPS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker 'HMB.ST' reason: Failed to perform, curl: (28) Connection timed out after 10015 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$HMB.ST: possibly delisted; no timezone found
+
+57 Failed downloads:
+['GAW.L', 'CPX.TO', 'TKA.DE', '300476.SZ', 'ADC', 'ACA', '3563.T', 'ZWS', 'TLX.DE', 'STLAM.MI', 'MATX', '086520.KQ', 'KEX', 'SUBC.OL', 'TEN.MI', 'NNN', '9021.T', '5201.T', '1177.HK', 'DHER.DE', 'SFR.AX', '4689.T', 'HQY', 'IONS', 'PPC.AT', 'AOT.BK', 'CMC', '601668.SS', 'MICC.AS', 'COMP', 'LNC', 'BF-B', 'CS.TO', 'SDR.L', 'AMKR', 'AXIA7.SA', 'CHYM', '0688.HK', 'CNM', 'OSCR', 'GMIN.TO', '2337.TW', 'ZETA', 'NPO', 'FSS', 'ALV', 'KMX', 'SSW.JO', '2002.TW', 'TUPRS.IS', 'ENS', 'ALPHA.AT', 'NOV', 'MSA', 'STAG']: TypeError("'NoneType' object is not subscriptable")
+['FPS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['HMB.ST']: possibly delisted; no timezone found
+$5347.TW: possibly delisted; no timezone found
+$3293.TW: possibly delisted; no timezone found
+$3105.TW: possibly delisted; no timezone found
+$CBC: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3529.TW: possibly delisted; no timezone found
+$RILB-A.CO: possibly delisted; no timezone found
+
+45 Failed downloads:
+['5347.TW', '3293.TW', '3105.TW', '3529.TW', 'RILB-A.CO']: possibly delisted; no timezone found
+['WFRD', 'KCR.HE', 'NICE.TA', '7202.T', 'WISE.L', 'ISS.CO', 'NIBE-B.ST', 'IMCD.AS', '042660.KS', 'VLY', 'LNTH', 'CDA.AX', '002352.SZ', 'ALO.PA', '601818.SS', '8951.T', 'LGND', 'CHE', '300433.SZ', 'POWL', 'TNE.AX', '2015.HK', '600028.SS', 'CRUS', 'AAON', '4005.T', '278470.KS', 'CRDA.L', 'AOS', 'DUOL', '010130.KS', 'HIMS', '4186.T', 'IESC', 'FUNO11.MX', 'GATX', '4755.T', 'CTC-A.TO', 'ELF']: TypeError("'NoneType' object is not subscriptable")
+['CBC']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6082.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$RICHT.BD: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+
+47 Failed downloads:
+['JBTM', 'LUMN', 'LOTB.BR', 'IGM.TO', '1997.HK', 'WTB.L', '600926.SS', 'POOL', 'SXT', 'FSV.TO', 'ACIW', 'NE', '002050.SZ', 'G24.DE', '1698.HK', 'PSN.L', 'OLLI', '0148.HK', 'UMI.BR', '028050.KS', 'RIG', '6213.TW', '2618.TW', 'MBGL', 'MTG', 'CZR', 'VOD.JO', 'CHC.AX', '1878.T', 'CPN.BK', '267250.KS', 'BROS', 'GETI-B.ST', 'VOE.VI', 'INSW', 'TAP', '000063.SZ', 'SAIC', 'ZAL.DE', '002281.SZ', '5830.T', 'SHC', '9903.HK', 'RNO.PA', 'OKLO']: TypeError("'NoneType' object is not subscriptable")
+['6082.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['RICHT.BD']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$FIBRAPL.MX: possibly delisted; no timezone found
+$PS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+45 Failed downloads:
+['FIBRAPL.MX']: possibly delisted; no timezone found
+['2413.T', 'ONEX.TO', 'WTM', 'VAL', '3939.HK', 'ADPT', 'AX', 'Z', 'VSEC', '078930.KS', 'VSH', '9684.T', 'NEM.DE', 'RMS.AX', 'KRG', 'ASII.JK', 'AZRG.TA', 'CRC', 'AIXA.DE', 'DIOD', '1208.HK', 'OPCE.TA', 'HCC', 'MGR.AX', '8953.T', 'AZA.ST', '6845.T', '9501.T', 'CAKE', 'GTX', '6415.TW', '000408.SZ', 'CSW', 'CAMT', 'DNTH', 'AN', 'SOI.PA', 'SAVE.ST', '601169.SS', 'SRRK', 'GLBE', 'DNL.AX', 'HRI']: TypeError("'NoneType' object is not subscriptable")
+['PS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$OCTVSD-B.ST: possibly delisted; no timezone found
+$REI-U.TO: possibly delisted; no timezone found
+Failed to get ticker 'CSH-U.TO' reason: Failed to perform, curl: (28) Connection timed out after 10009 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$CSH-U.TO: possibly delisted; no timezone found
+$6147.TW: possibly delisted; no timezone found
+$VSNT: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+58 Failed downloads:
+['VNT', 'AZZ', 'CBT', 'NWE', 'DXS.AX', '2702.T', 'MARA', 'CHWY', 'MDA.TO', '4732.T', 'FBIN', '3861.T', 'BGC', 'CNX', 'RUSHA', 'WDP.BR', 'SDF.AX', 'SLM', 'RELY', 'INDV', 'ZAB.WA', 'LAGR-B.ST', 'TTB.BK', '600522.SS', 'CON', 'JMAT.L', 'LIVN', 'KBR', 'ICUI', 'IBRX', 'ALK-B.CO', 'DAVE', 'CVSA', 'RCI-B.TO', 'FBP', 'TBBB', 'LOPE', 'VIVT3.SA', 'SALM.OL', 'ENVA', '007660.KS', '3606.HK', 'MAP.MC', 'BCVN.SW', '6990.HK', '0019.HK', '600010.SS', 'AC.MX', '4324.T', 'SIGN.SW', '1171.HK', 'AMP.AX', 'WHC.AX']: TypeError("'NoneType' object is not subscriptable")
+['OCTVSD-B.ST', 'REI-U.TO', 'CSH-U.TO', '6147.TW']: possibly delisted; no timezone found
+['VSNT']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$GRT-U.TO: possibly delisted; no timezone found
+$8358.TW: possibly delisted; no timezone found
+Failed to get ticker '5483.TW' reason: Failed to perform, curl: (28) Connection timed out after 10010 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$5483.TW: possibly delisted; no timezone found
+$6187.TW: possibly delisted; no timezone found
+$SUNC: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3308.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '8069.TW' reason: Failed to perform, curl: (28) Connection timed out after 10017 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$8069.TW: possibly delisted; no timezone found
+$3260.TW: possibly delisted; no timezone found
+Failed to get ticker '5289.TW' reason: Failed to perform, curl: (28) Connection timed out after 10009 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$5289.TW: possibly delisted; no timezone found
+
+56 Failed downloads:
+['ONDS', 'MORN', 'BRC', 'GFINBURO.MX', '4980.T', 'TOTS3.SA', 'MMHD.TA', 'WDO.TO', 'SITE', 'FSLY', '600362.SS', 'NVST', '272210.KS', 'AGL.AX', '000807.SZ', '7180.T', '0012.HK', 'WSFS', 'HP', 'FFIN', '2228.HK', '3086.T', '1911.T', 'BFH', 'VCYT', '600089.SS', 'CWY.AX', '9041.T', '0135.HK', '600026.SS', 'TEMN.SW', 'TECN.SW', 'A2A.MI', '8972.T', 'RNST', '000538.SZ', 'ATMU', 'LEG.DE', 'EVD.DE', 'SKT', 'COTN.SW', 'CAI', 'LOOMIS.ST', 'LAZ', 'MAU.TO', 'ARIS.TO', '8418.T']: TypeError("'NoneType' object is not subscriptable")
+['GRT-U.TO', '8358.TW', '5483.TW', '6187.TW', '8069.TW', '3260.TW', '5289.TW']: possibly delisted; no timezone found
+['SUNC']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['3308.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$ALM-B.CO: possibly delisted; no timezone found
+$ASMDEE.ST: possibly delisted; no timezone found
+$VGNT: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$CAR-U.TO: possibly delisted; no timezone found
+$FCR-U.TO: possibly delisted; no timezone found
+$5536.TW: possibly delisted; no timezone found
+
+41 Failed downloads:
+['2027.TW', '6674.T', 'INCH.L', '600674.SS', 'WT', '138930.KS', 'REH.AX', 'HIW', '1519.TW', 'CXW', 'PGE.WA', 'SUN.SW', 'APN.JO', 'NTSK', '688126.SS', '688146.SS', '601881.SS', 'KNSA', 'PINFRA.MX', 'MGOR.TA', '001309.SZ', 'BFAM', '7276.T', 'MP1.AX', '601727.SS', '6881.HK', 'VECO', '9001.T', '5991.T', '301377.SZ', 'HLNE', '9973.HK', '4536.T', '003230.KS', 'ACX.MC']: TypeError("'NoneType' object is not subscriptable")
+['ALM-B.CO', 'ASMDEE.ST', 'CAR-U.TO', 'FCR-U.TO', '5536.TW']: possibly delisted; no timezone found
+['VGNT']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6656.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3491.TW: possibly delisted; no timezone found
+$3324.TW: possibly delisted; no timezone found
+Failed to get ticker '3264.TW' reason: Failed to perform, curl: (28) Connection timed out after 10004 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$3264.TW: possibly delisted; no timezone found
+
+25 Failed downloads:
+['CURB', 'DOW.AX', 'NHI', '6473.T', '5105.T', 'BHF', '5901.T', '9143.T', '001979.SZ', '5714.T', 'FIBK', 'FRSH', '002837.SZ', 'BELFB', '688249.SS', 'WIX', 'USAR', 'HHH', '301217.SZ', 'HER.MI', 'VPK.AS']: TypeError("'NoneType' object is not subscriptable")
+['6656.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['3491.TW', '3324.TW', '3264.TW']: possibly delisted; no timezone found
+$KMAR.OL: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+$MANE: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$CHP-U.TO: possibly delisted; no timezone found
+$BAV-A.CO: possibly delisted; no timezone found
+
+30 Failed downloads:
+['300548.SZ', 'LREN3.SA', 'MOBN.SW', 'MGEE', '3706.TW', 'CHH', 'MMS', 'ALS.TO', 'AMBA', '300759.SZ', '002851.SZ', '1209.HK', 'SCYR.MC', 'EFR.TO', 'SOP.PA', '002821.SZ', 'VIG.VI', 'AAMI', '300223.SZ', 'CLS.JO', 'PAZ.TA', '300285.SZ', 'BCC', 'CBZ', 'TPZ.TO', '5233.T']: TypeError("'NoneType' object is not subscriptable")
+['KMAR.OL']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+['MANE']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['CHP-U.TO', 'BAV-A.CO']: possibly delisted; no timezone found
+$3277.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$CSG.AS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+$DIR-U.TO: possibly delisted; no timezone found
+$MAIR: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3374.TW: possibly delisted; no timezone found
+$6182.TW: possibly delisted; no timezone found
+$INFQ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$ARXS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+30 Failed downloads:
+['600039.SS', '352820.KS', '600115.SS', 'PURR', '062040.KS', '7988.T', '6770.T', 'TISCO.BK', '0241.HK', '8088.T', 'HTWS.L', 'VER.VI', '4205.T', '300454.SZ', 'AC.TO', 'AVPT', 'KALU', 'RDF.JO', '002466.SZ', 'DORL.TA', '3105.T', 'TRMK']: TypeError("'NoneType' object is not subscriptable")
+['3277.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['CSG.AS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+['DIR-U.TO', '3374.TW', '6182.TW']: possibly delisted; no timezone found
+['MAIR', 'INFQ', 'ARXS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$4979.TW: possibly delisted; no timezone found
+$JAN: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$SRU-U.TO: possibly delisted; no timezone found
+
+36 Failed downloads:
+['SOL.MI', 'PRLB', 'MAIRE.MI', '002236.SZ', 'NG.TO', 'ELAL.TA', 'HGV', '7610.TW', 'BULL', 'ANDE', 'EMMN.SW', 'WLK', 'OSB.L', '300418.SZ', '3311.HK', 'BDX.WA', 'AG1.DE', 'BANR', 'STRS.TA', 'EIF.TO', 'NWBI', '2784.T', '300395.SZ', 'BAKKA.OL', '002625.SZ', '1513.TW', 'SSAB-A.ST', '601788.SS', 'SLS', '3006.TW', 'TALO', '600096.SS', '600196.SS']: TypeError("'NoneType' object is not subscriptable")
+['4979.TW', 'SRU-U.TO']: possibly delisted; no timezone found
+['JAN']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$641A.T: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$EQPT: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '1815.TW' reason: Failed to perform, curl: (28) Connection timed out after 10015 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$1815.TW: possibly delisted; no timezone found
+Failed to get ticker '6121.TW' reason: Failed to perform, curl: (28) Connection timed out after 10008 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6121.TW: possibly delisted; no timezone found
+Failed to get ticker 'FIBRAMQ.MX' reason: Failed to perform, curl: (28) Connection timed out after 10010 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$FIBRAMQ.MX: possibly delisted; no timezone found
+$2476.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker 'NOB-A.ST' reason: Failed to perform, curl: (28) Connection timed out after 10012 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$NOB-A.ST: possibly delisted; no timezone found
+
+69 Failed downloads:
+['6196.TW', 'CPFE3.SA', '001965.SZ', 'URGN', '087010.KQ', 'PAAL-B.CO', '010060.KS', '300570.SZ', 'FTRE', '3291.T', 'TILE', 'DDS', 'BYG.L', 'WHR', '9069.T', 'NWN', '067310.KQ', '080220.KQ', 'GNC.L', '9831.T', '4202.T', 'BOY.L', '002049.SZ', 'APAM.AS', '0100.HK', 'CURY.L', '7867.T', 'WIE.VI', 'PAYO', 'MFP', 'GFTU.L', 'PRDO', 'TGYM.MI', '600741.SS', 'AAUC.TO', 'COA.L', '9504.T', 'SYBT', 'RDW', '600498.SS', 'UNIT', 'FBU.NZ', '6944.TW', 'SPK.NZ', '600803.SS', '603659.SS', 'FLYW', '603087.SS', '688019.SS', '2343.HK', '6923.T', 'LQDA', '4114.T', 'WAWI.OL', '9934.T', 'SDGR', '688629.SS', '6005.TW', 'IRON', 'PCO.WA', 'TOM.OL', 'SRC.L']: TypeError("'NoneType' object is not subscriptable")
+['641A.T']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+['EQPT']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['1815.TW', '6121.TW', 'FIBRAMQ.MX', 'NOB-A.ST']: possibly delisted; no timezone found
+['2476.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$NET-C.CO: possibly delisted; no timezone found
+$BLFS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$4749.TW: possibly delisted; no timezone found
+$BUFA-B.ST: possibly delisted; no timezone found
+$3363.TW: possibly delisted; no timezone found
+$HR-U.TO: possibly delisted; no timezone found
+$3131.TW: possibly delisted; no timezone found
+Failed to get ticker '3163.TW' reason: Failed to perform, curl: (28) Connection timed out after 10016 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$3163.TW: possibly delisted; no timezone found
+
+39 Failed downloads:
+['GRUMAB.MX', 'HPS-A.TO', 'GRNG.ST', '601058.SS', 'KARN.SW', 'DEC.PA', '3994.T', '002484.SZ', '600918.SS', 'PSSA3.SA', '1729.HK', 'ACVA', 'CAF.MC', '3330.HK', 'PEAB-B.ST', '6005.T', '600895.SS', 'GBF.DE', 'FLY', 'SRPT', 'VID.MC', 'BFLY', 'ZIP.AX', 'EPAC', 'FFB.JO', 'TPG.AX', '1802.TW', 'PRCH', 'DXC', 'VET.TO', 'SK.PA']: TypeError("'NoneType' object is not subscriptable")
+['NET-C.CO', '4749.TW', 'BUFA-B.ST', '3363.TW', 'HR-U.TO', '3131.TW', '3163.TW']: possibly delisted; no timezone found
+['BLFS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$SECZ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6510.TW: possibly delisted; no timezone found
+$6809.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '4991.TW' reason: Failed to perform, curl: (28) Connection timed out after 10008 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$4991.TW: possibly delisted; no timezone found
+$6651.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3211.TW: possibly delisted; no timezone found
+$BEI-U.TO: possibly delisted; no timezone found
+
+47 Failed downloads:
+['SECZ']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['6510.TW', '4991.TW', '3211.TW', 'BEI-U.TO']: possibly delisted; no timezone found
+['TPK.L', '3360.HK', '688025.SS', '600869.SS', 'AVI.JO', '688548.SS', 'WAF.DE', '8022.T', 'PFD.L', '0293.HK', '002138.SZ', '0101.HK', '7381.T', '688147.SS', '3309.T', 'RGN.AX', '3349.T', 'KIE.L', 'THRM', 'GPE.L', 'NVCR', 'DLO', 'HUBG', '1503.TW', '688099.SS', '688213.SS', 'ALPEKA.MX', '2105.TW', 'ASTOR.IS', 'BTDR', 'MVNE.TA', '3226.T', 'CENTA', '6136.T', '6454.T', '300413.SZ', '2467.TW', 'DNO.OL', '300903.SZ', '010170.KQ']: TypeError("'NoneType' object is not subscriptable")
+['6809.HK', '6651.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$1785.TW: possibly delisted; no timezone found
+$NCA-B.ST: possibly delisted; no timezone found
+$5904.TW: possibly delisted; no timezone found
+
+32 Failed downloads:
+['300346.SZ', 'SAPR4.SA', 'CHEMM.CO', 'ADH.JO', '006360.KS', 'ANIP', 'HE', 'STOK', '002252.SZ', '9744.T', '603629.SS', '002517.SZ', '9616.T', 'MTAV.TA', '6101.T', '7014.T', 'PNDX-B.ST', 'MLYS', 'FDR.MC', 'GCC.MX', '002129.SZ', 'ATT.ST', 'ICFI', '9989.T', '688300.SS', '600021.SS', 'EXE.TO', '6490.T', '3759.HK']: TypeError("'NoneType' object is not subscriptable")
+['1785.TW', 'NCA-B.ST', '5904.TW']: possibly delisted; no timezone found
+$AMBE-A.ST: possibly delisted; no timezone found
+$PMZ-U.TO: possibly delisted; no timezone found
+$1879.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$KMP-U.TO: possibly delisted; no timezone found
+
+54 Failed downloads:
+['600298.SS', '603186.SS', '603260.SS', 'FCEL', 'TFIN', '178320.KQ', 'SCL', '1044.HK', 'NKTR', 'BEKB.BR', '9509.T', 'BANPU.BK', 'EFC', '6544.T', '603920.SS', '301626.SZ', '300458.SZ', 'PRN.AX', 'AMPL', '600801.SS', '688195.SS', 'GRDN', '052690.KS', 'CLBT', 'NUVB', 'ENOG.L', 'RARE', '600330.SS', '300677.SZ', '002472.SZ', 'AMSC', 'BRKN.SW', '6271.TW', '002273.SZ', 'TCBK', '301018.SZ', 'LKFN', '6472.T', 'ALSN.SW', 'DBD', '2050.HK', '300684.SZ', '300122.SZ', 'LOB', 'CCOLA.IS', '688205.SS', 'CCET.BK', '300251.SZ', 'BNOR.OL', 'INGM']: TypeError("'NoneType' object is not subscriptable")
+['AMBE-A.ST', 'PMZ-U.TO', 'KMP-U.TO']: possibly delisted; no timezone found
+['1879.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$4966.TW: possibly delisted; no timezone found
+$0126Z0.KS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$3696.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$6290.TW: possibly delisted; no timezone found
+$6810.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$2706.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$CRR-U.TO: possibly delisted; no timezone found
+
+38 Failed downloads:
+['4966.TW', '6290.TW', 'CRR-U.TO']: possibly delisted; no timezone found
+['0126Z0.KS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+['3696.HK', '6810.HK', '2706.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['FIGS', '603379.SS', 'ERG.MI', '2096.HK', 'SCSC', '1414.T', '603127.SS', '8986.T', '2637.TW', 'HAS.L', '000661.SZ', 'HLF', '8154.T', 'BB.PA', 'AKSO.OL', '5331.T', '3387.T', 'VIA', 'ACT', '600109.SS', 'KEL.TO', 'AFX.DE', '005290.KQ', 'TVK.TO', '688549.SS', 'NTC.JO', 'BEIA-B.ST', 'GAMA.L', 'IMD.AX', '601156.SS', '3323.HK']: TypeError("'NoneType' object is not subscriptable")
+$7618.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$CHE-U.TO: possibly delisted; no timezone found
+$WLTH: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3680.TW: possibly delisted; no timezone found
+$ADIG: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '7828.TW' reason: Failed to perform, curl: (28) Connection timed out after 10007 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$7828.TW: possibly delisted; no timezone found
+$2546.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+
+40 Failed downloads:
+['7618.HK', '2546.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['TNC', '1979.T', 'TRAX', 'SEPN', '085620.KS', '7616.T', 'MYE', 'TRE.MC', 'FMC', 'LLC.AX', 'UFCS', 'MDV.WA', '2634.TW', '2730.T', 'AMG.AS', 'MFG.AX', 'CJ.TO', 'AVBP', 'MAXO.TA', 'RIT1.TA', 'BEM.BK', 'DMC', '688065.SS', 'EVN.VI', '0576.HK', '9505.T', 'FMBH', '000973.SZ', '603198.SS', '6753.T', 'INRN.SW', 'BGA.AX', '2006.TW']: TypeError("'NoneType' object is not subscriptable")
+['CHE-U.TO', '3680.TW', '7828.TW']: possibly delisted; no timezone found
+['WLTH', 'ADIG']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$2637.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3986.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$LIVEPOLC.MX: possibly delisted; no timezone found
+$5351.TW: possibly delisted; no timezone found
+
+41 Failed downloads:
+['0303.HK', 'FABG.ST', 'FORN.SW', 'WLDN', 'VCT.L', 'PD', '688127.SS', 'BY', '257720.KQ', 'HOS', '058610.KQ', '600884.SS', '002716.SZ', 'SGRY', 'OMN.JO', '000629.SZ', '3433.T', '002396.SZ', 'RAPP', '0817.HK', '002378.SZ', '8343.T', 'CPS.WA', '489790.KS', 'TDOC', 'OVS.MI', '002536.SZ', '300438.SZ', '3591.T', '089030.KQ', '603991.SS', 'FLO', '603596.SS', '600095.SS', '600259.SS', '002223.SZ', 'CERT']: TypeError("'NoneType' object is not subscriptable")
+['2637.HK', '3986.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['LIVEPOLC.MX', '5351.TW']: possibly delisted; no timezone found
+$688796.SS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$2475.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$SHAZ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$TLEVICPO.MX: possibly delisted; no timezone found
+$MWH: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6636.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+
+19 Failed downloads:
+['301486.SZ', 'YELP', '600977.SS', 'FEVR.L', '6995.T', 'ENRG.JK', 'SIX2.DE', 'CPA', '002747.SZ', '2696.HK', '300012.SZ', 'NP', 'TAVHL.IS']: TypeError("'NoneType' object is not subscriptable")
+['688796.SS', '2475.HK', '6636.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['SHAZ', 'MWH']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['TLEVICPO.MX']: possibly delisted; no timezone found
+$YSS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$CRT-U.TO: possibly delisted; no timezone found
+$6683.TW: possibly delisted; no timezone found
+
+9 Failed downloads:
+['GPSC.BK', 'CMP', 'HROW', '300142.SZ', 'PROX.BR', 'GEN.L']: TypeError("'NoneType' object is not subscriptable")
+['YSS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['CRT-U.TO', '6683.TW']: possibly delisted; no timezone found
+$LACOMUBC.MX: possibly delisted; no timezone found
+$ALTR-A.ST: possibly delisted; no timezone found
+$6548.TW: possibly delisted; no timezone found
+$2788.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '8932.TW' reason: Failed to perform, curl: (28) Connection timed out after 10006 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$8932.TW: possibly delisted; no timezone found
+
+25 Failed downloads:
+['3576.TW', '600329.SS', '3697.T', '688352.SS', '103140.KS', '002568.SZ', '1071.HK', 'CSNA3.SA', '002975.SZ', 'PAGE.L', '603899.SS', '0772.HK', 'VOLCAR-B.ST', '7220.T', '7296.T', '600499.SS', 'OPY', '279570.KS', '0853.HK', '600295.SS']: TypeError("'NoneType' object is not subscriptable")
+['LACOMUBC.MX', 'ALTR-A.ST', '6548.TW', '8932.TW']: possibly delisted; no timezone found
+['2788.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$XE: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3227.TW: possibly delisted; no timezone found
+$LIA-B.ST: possibly delisted; no timezone found
+$AP-U.TO: possibly delisted; no timezone found
+$6173.TW: possibly delisted; no timezone found
+$2714.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+
+34 Failed downloads:
+['XE']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['ITH.L', '000800.SZ', '3287.T', 'JBIO', '064760.KQ', '1377.T', '000155.SZ', 'ASB.AX', 'GVYM.TA', '688563.SS', 'MCBS', 'CRVS', '6830.TW', 'ZG', 'GLIBK', '043260.KQ', '600170.SS', 'QDEL', '1060.HK', 'XPS.L', '2296.T', 'GLUE', '002773.SZ', 'AUAU3.SA', '002085.SZ', '5975.T', '1968.T', '600517.SS']: TypeError("'NoneType' object is not subscriptable")
+['3227.TW', 'LIA-B.ST', 'AP-U.TO', '6173.TW']: possibly delisted; no timezone found
+['2714.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$4772.TW: possibly delisted; no timezone found
+$5314.TW: possibly delisted; no timezone found
+$3707.TW: possibly delisted; no timezone found
+$ANDG: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$VITL-U.TO: possibly delisted; no timezone found
+
+54 Failed downloads:
+['4772.TW', '5314.TW', '3707.TW', 'VITL-U.TO']: possibly delisted; no timezone found
+['300761.SZ', '600602.SS', '8033.TW', '688392.SS', '7806.T', 'MISH.TA', 'LIFE', '688700.SS', 'ELS.AX', 'NA9.DE', 'IMPC.JK', '688690.SS', '300257.SZ', 'SATS.OL', '601101.SS', 'HARVIA.HE', '4686.T', '7734.T', '000883.SZ', 'PTRO.JK', 'NYAX.TA', 'AUSS.OL', 'OPM.PA', 'TE', '1415.HK', 'LAR.TO', '5423.T', '3339.HK', '1836.HK', '600726.SS', '3186.T', 'NVGS', '3413.TW', '601137.SS', 'CTT.LS', 'CCO', '2504.TW', '001696.SZ', 'TEP.L', 'CBF.WA', 'MFEA.MI', '004800.KS', 'NVG.LS', '167A.T', '688388.SS', '603005.SS', '600131.SS', '3002.T', 'BKSY']: TypeError("'NoneType' object is not subscriptable")
+['ANDG']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '7734.TW' reason: Failed to perform, curl: (28) Connection timed out after 10016 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$7734.TW: possibly delisted; no timezone found
+$7751.TW: possibly delisted; no timezone found
+$5425.TW: possibly delisted; no timezone found
+$8086.TW: possibly delisted; no timezone found
+
+81 Failed downloads:
+['688800.SS', '002508.SZ', 'LINK.OL', '603337.SS', '3014.TW', '000875.SZ', 'IRE.AX', '000937.SZ', '603950.SS', '035900.KQ', 'NORION.ST', '6831.TW', '002611.SZ', '6855.HK', 'VIVA3.SA', '2607.HK', '002958.SZ', 'DRVN', 'FLOC', '002925.SZ', '8595.T', '600552.SS', '000543.SZ', '0326.HK', '2726.HK', '0165.HK', 'ADRO.JK', 'WIZZ.L', '688615.SS', 'SAH', '2238.HK', '6651.T', 'PIK.JO', '2869.HK', 'WHA.AS', 'NHP', 'BUR.L', 'HBH.DE', 'FIZZ', 'AKTIA.HE', '600848.SS', 'RES', '0666.HK', 'BOOZT.ST', '071970.KS', '5930.T', 'MPARK.IS', 'CAT.AX', '603823.SS', 'VAMO3.SA', 'ENERY.IS', 'PMT', '3605.TW', '020150.KS', '093370.KS', '2202.HK', 'NTG.CO', 'DYL.AX', '7780.T', 'NNE', 'FTB.JO', 'DFDS.CO', '5186.T', '2442.HK', '8051.T', '300088.SZ', '6951.HK', 'JDO.AX', 'RUSHB', 'MLTX', '1651.HK', 'EQTL.TA', '688005.SS', 'PLNW.PA', '600114.SS', '1773.TW', 'NCK.AX']: TypeError("'NoneType' object is not subscriptable")
+['7734.TW', '7751.TW', '5425.TW', '8086.TW']: possibly delisted; no timezone found
+$6938.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$6584.TW: possibly delisted; no timezone found
+$AVARD-A.ST: possibly delisted; no timezone found
+Failed to get ticker '4123.TW' reason: Failed to perform, curl: (28) Operation timed out after 10012 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$4123.TW: possibly delisted; no timezone found
+$HANZ-A.ST: possibly delisted; no timezone found
+$3718.TW: possibly delisted; no timezone found
+
+67 Failed downloads:
+['600763.SS', 'SCOP.TA', '600575.SS', '600808.SS', '301301.SZ', 'ACEL', '600928.SS', '000927.SZ', 'ABR', 'CRSR', 'RMON.TA', 'KSB3.DE', '301392.SZ', '001331.SZ', 'AEGN.AT', '300657.SZ', 'MTRO.L', '600739.SS', 'PGSUS.IS', '002326.SZ', '036540.KQ', 'SLARL.TA', '071055.KS', '688206.SS', '000088.SZ', '4958.T', '214150.KQ', 'GDG.AX', '002151.SZ', '000537.SZ', '300170.SZ', 'LEN-B', 'STAA', '6866.T', 'KURN.SW', '300146.SZ', 'MMI', '688380.SS', '002312.SZ', '2489.TW', '2666.HK', '9110.T', '000563.SZ', '601636.SS', '6456.TW', '301498.SZ', '3347.HK', '6875.T', '051915.KS', '688332.SS', 'CRI.WA', '5469.TW', '600339.SS', '356860.KQ', '000833.SZ', '7730.T', '688150.SS', 'FLNC', 'CPAXT.BK', '1833.HK', 'TOASO.IS']: TypeError("'NoneType' object is not subscriptable")
+['6938.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['6584.TW', 'AVARD-A.ST', '4123.TW', 'HANZ-A.ST', '3718.TW']: possibly delisted; no timezone found
+$6217.TW: possibly delisted; no timezone found
+Failed to get ticker '8027.TW' reason: Failed to perform, curl: (28) Connection timed out after 10001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$8027.TW: possibly delisted; no timezone found
+
+15 Failed downloads:
+['7456.T', '8057.T', '000581.SZ', 'CHRT.L', '6737.T', '600072.SS', '2645.TW', '603733.SS', '002048.SZ', '000766.SZ', '2146.T', 'CMHC.SW', '5482.T']: TypeError("'NoneType' object is not subscriptable")
+['6217.TW', '8027.TW']: possibly delisted; no timezone found
+$AGUILCPO.MX: possibly delisted; no timezone found
+$5475.TW: possibly delisted; no timezone found
+$2687.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$7711.TW: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '3693.TW' reason: Failed to perform, curl: (28) Operation timed out after 10016 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$3693.TW: possibly delisted; no timezone found
+$5439.TW: possibly delisted; no timezone found
+$6664.TW: possibly delisted; no timezone found
+$OBCK.DE: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+
+33 Failed downloads:
+['069960.KS', '2597.TW', 'GRK.HE', 'GMAT3.SA', '4770.TW', 'FNAC.PA', 'METSB.HE', 'PEXIP.OL', '300201.SZ', '601139.SS', 'MARI.TO', 'SMR.AX', '8218.T', 'BERG-B.ST', 'RKH.L', '4906.TW', 'IQ', '300409.SZ', '1711.TW', 'ARF.AX', 'CCB', 'SMTO3.SA', 'ROOT', '600151.SS', '3698.HK']: TypeError("'NoneType' object is not subscriptable")
+['AGUILCPO.MX', '5475.TW', '3693.TW', '5439.TW', '6664.TW']: possibly delisted; no timezone found
+['2687.HK', '7711.TW']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['OBCK.DE']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+$301682.SZ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3362.TW: possibly delisted; no timezone found
+$4971.TW: possibly delisted; no timezone found
+$KLRA: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$APOTE-A.ST: possibly delisted; no timezone found
+$1021.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$2632.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$CDNL: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '6138.TW' reason: Failed to perform, curl: (28) Connection timed out after 10008 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6138.TW: possibly delisted; no timezone found
+$4105.TW: possibly delisted; no timezone found
+$4743.TW: possibly delisted; no timezone found
+$3357.TW: possibly delisted; no timezone found
+$6547.TW: possibly delisted; no timezone found
+$AKTS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$8064.TW: possibly delisted; no timezone found
+
+44 Failed downloads:
+['301682.SZ', '1021.HK', '2632.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['3362.TW', '4971.TW', 'APOTE-A.ST', '6138.TW', '4105.TW', '4743.TW', '3357.TW', '6547.TW', '8064.TW']: possibly delisted; no timezone found
+['KLRA', 'CDNL', 'AKTS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['2356.HK', 'SEB-C.ST', 'BELL.SW', 'YHNF.TA', '8584.T', '2767.T', 'DBV.PA', '2362.TW', '600744.SS', '322000.KS', '301606.SZ', '2874.T', 'DIOS.ST', 'GYC.DE', 'RECV3.SA', '603505.SS', 'BTS.BK', '601133.SS', '3355.HK', '2314.HK', 'HAPV3.SA', 'RAY-B.ST', 'CAI.VI', 'MBK.BK', 'BRUN', '8179.T', 'PETKM.IS', '2480.TW', 'MRVE3.SA']: TypeError("'NoneType' object is not subscriptable")
+$5443.TW: possibly delisted; no timezone found
+$6620.TW: possibly delisted; no timezone found
+$0009K0.KQ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$RUST-A.ST: possibly delisted; no timezone found
+$8155.TW: possibly delisted; no timezone found
+$6643.TW: possibly delisted; no timezone found
+$8042.TW: possibly delisted; no timezone found
+$3661.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3587.TW: possibly delisted; no timezone found
+$6016.TW: possibly delisted; no timezone found
+$9980.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$0068.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$RMIX: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3317.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3526.TW: possibly delisted; no timezone found
+Failed to get ticker '5009.TW' reason: Failed to perform, curl: (28) Connection timed out after 10003 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$5009.TW: possibly delisted; no timezone found
+
+51 Failed downloads:
+['5443.TW', '6620.TW', 'RUST-A.ST', '8155.TW', '6643.TW', '8042.TW', '3587.TW', '6016.TW', '3526.TW', '5009.TW']: possibly delisted; no timezone found
+['BRSAN.IS', '2556.HK', '1762.T', '5122.T', '7516.T', '688523.SS', '4576.TW', '2402.TW', '4694.T', '601858.SS', 'MRIN.TA', '601921.SS', '1434.TW', '6588.T', '485A.T', 'SPALI.BK', '048410.KQ', '2432.HK', '298020.KS', '012630.KS', '121600.KQ', '006280.KS', '6235.T', 'BGRIM.BK', '2359.TW', '6206.TW', 'SSS.JO', '2733.T', '8585.T', '6099.HK', 'ERA.PA', '2338.TW', '1083.HK', 'NTML.TA', 'TGMA3.SA']: TypeError("'NoneType' object is not subscriptable")
+['0009K0.KQ']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+['3661.HK', '9980.HK', '0068.HK', '3317.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['RMIX']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6788.TW: possibly delisted; no timezone found
+$8415.TW: possibly delisted; no timezone found
+Failed to get ticker '6146.TW' reason: Failed to perform, curl: (28) Connection timed out after 10012 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6146.TW: possibly delisted; no timezone found
+Failed to get ticker '6712.TW' reason: Failed to perform, curl: (28) Connection timed out after 10005 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6712.TW: possibly delisted; no timezone found
+$1989.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$4768.TW: possibly delisted; no timezone found
+$5309.TW: possibly delisted; no timezone found
+$4114.TW: possibly delisted; no timezone found
+$3881.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$SAGAD.ST: possibly delisted; no timezone found
+$491000.KQ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$PUBLI.ST: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+$6188.TW: possibly delisted; no timezone found
+$476830.KQ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$3265.TW: possibly delisted; no timezone found
+$3200.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$8936.TW: possibly delisted; no timezone found
+$AVEX: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+Failed to get ticker '4728.TW' reason: Failed to perform, curl: (28) Connection timed out after 10006 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$4728.TW: possibly delisted; no timezone found
+
+36 Failed downloads:
+['6788.TW', '8415.TW', '6146.TW', '6712.TW', '4768.TW', '5309.TW', '4114.TW', 'SAGAD.ST', '6188.TW', '3265.TW', '8936.TW', '4728.TW']: possibly delisted; no timezone found
+['3305.TW', 'BCH.BK', 'RWAY.MI', 'ADV.DE', '301267.SZ', 'VIL.PA', '3222.T', 'TUA.AX', '2204.TW', '001369.SZ', '252990.KQ', '007310.KS', 'AFRE.TA', 'TIPH.BK', '4432.T', '2866.HK', '9802.TW']: TypeError("'NoneType' object is not subscriptable")
+['1989.HK', '3881.HK', '3200.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['491000.KQ', '476830.KQ']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+['PUBLI.ST']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759269600, endDate = 1763593200")
+['AVEX']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6023.TW: possibly delisted; no timezone found
+$4147.TW: possibly delisted; no timezone found
+$GUBR-A.CO: possibly delisted; no timezone found
+Failed to get ticker '6125.TW' reason: Failed to perform, curl: (28) Connection timed out after 10013 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6125.TW: possibly delisted; no timezone found
+$RENT4.SA: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759287600, endDate = 1763607600")
+$BOBS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$5864.TW: possibly delisted; no timezone found
+$2658.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3228.TW: possibly delisted; no timezone found
+$6739.TW: possibly delisted; no timezone found
+$1688.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$6279.TW: possibly delisted; no timezone found
+$6640.TW: possibly delisted; no timezone found
+$2675.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3289.TW: possibly delisted; no timezone found
+$6903.TW: possibly delisted; no timezone found
+$8436.TW: possibly delisted; no timezone found
+$5340.TW: possibly delisted; no timezone found
+$3551.TW: possibly delisted; no timezone found
+$3088.TW: possibly delisted; no timezone found
+
+58 Failed downloads:
+['6023.TW', '4147.TW', 'GUBR-A.CO', '6125.TW', '5864.TW', '3228.TW', '6739.TW', '6279.TW', '6640.TW', '3289.TW', '6903.TW', '8436.TW', '5340.TW', '3551.TW', '3088.TW']: possibly delisted; no timezone found
+['ITC.BK', 'LNF.TO', 'SAR.AT', '031330.KQ', '0811.HK', '3600.HK', 'ICHI.BK', '074600.KQ', '2676.HK', '285130.KS', '6110.HK', '605198.SS', '3296.HK', '034230.KS', 'GLO.PA', '001430.KS', '3545.TW', 'BELFA', 'BTN.JO', '2631.HK', '2023.TW', '2157.T', 'PSG.MC', '2648.HK', '090460.KS', 'GOZ.AX', '0323.HK', 'CENT', 'RBX.JO', 'JUVE.MI', 'PACK.JK', '1707.TW', 'CYRE4.SA', '6412.TW', 'TASCO.BK', 'GRND', 'GPP.WA', '2010.TW']: TypeError("'NoneType' object is not subscriptable")
+['RENT4.SA']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759287600, endDate = 1763607600")
+['BOBS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['2658.HK', '1688.HK', '2675.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$8096.TW: possibly delisted; no timezone found
+$6245.TW: possibly delisted; no timezone found
+$3675.TW: possibly delisted; no timezone found
+Failed to get ticker '6261.TW' reason: Failed to perform, curl: (28) Connection timed out after 10014 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6261.TW: possibly delisted; no timezone found
+$YSWY: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6561.TW: possibly delisted; no timezone found
+$5609.TW: possibly delisted; no timezone found
+Failed to get ticker '6803.TW' reason: Failed to perform, curl: (28) Connection timed out after 10006 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6803.TW: possibly delisted; no timezone found
+$2249.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '8050.TW' reason: Failed to perform, curl: (28) Connection timed out after 10003 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$8050.TW: possibly delisted; no timezone found
+$ALMR: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$3078.TW: possibly delisted; no timezone found
+$388210.KQ: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$6613.TW: possibly delisted; no timezone found
+$8255.TW: possibly delisted; no timezone found
+$6600.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$GENB: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+58 Failed downloads:
+['8096.TW', '6245.TW', '3675.TW', '6261.TW', '6561.TW', '5609.TW', '6803.TW', '8050.TW', '3078.TW', '6613.TW', '8255.TW']: possibly delisted; no timezone found
+['2031.TW', '031210.KS', '4104.TW', '456040.KS', '108320.KS', '383800.KS', '0506.HK', '0667.HK', '383310.KQ', '1419.TW', 'CVKMD.IS', 'CHG.BK', 'YB', '6183.T', '462870.KS', 'DFH', '033240.KS', '2034.TW', '005880.KS', '2580.HK', '0501.HK', 'SBB-B.ST', '2832.TW', 'MUR.WA', 'AEONTS.BK', '453340.KS', '0116.HK', 'SBFG3.SA', '0564.HK', '6865.HK', 'MYOR.JK', '086450.KQ', 'BRYAT.IS', '9938.TW', '1313.HK', 'INVES.IS', '0839.HK', '006040.KS', '005180.KS', 'PTG.BK', '603132.SS']: TypeError("'NoneType' object is not subscriptable")
+['YSWY', 'ALMR', 'GENB']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['2249.HK', '6600.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['388210.KQ']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$4506.TW: possibly delisted; no timezone found
+$5903.TW: possibly delisted; no timezone found
+$8937.TW: possibly delisted; no timezone found
+$6667.TW: possibly delisted; no timezone found
+$6284.TW: possibly delisted; no timezone found
+Failed to get ticker '7805.TW' reason: Failed to perform, curl: (28) Operation timed out after 10014 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$7805.TW: possibly delisted; no timezone found
+$6617.TW: possibly delisted; no timezone found
+$3217.TW: possibly delisted; no timezone found
+$6291.TW: possibly delisted; no timezone found
+$0470.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3218.TW: possibly delisted; no timezone found
+$6679.TW: possibly delisted; no timezone found
+$1377.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+Failed to get ticker '6469.TW' reason: Failed to perform, curl: (28) Connection timed out after 10008 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+$6469.TW: possibly delisted; no timezone found
+$6231.TW: possibly delisted; no timezone found
+
+48 Failed downloads:
+['4506.TW', '5903.TW', '8937.TW', '6667.TW', '6284.TW', '7805.TW', '6617.TW', '3217.TW', '6291.TW', '3218.TW', '6679.TW', '6469.TW', '6231.TW']: possibly delisted; no timezone found
+['MRB.WA', '001530.KS', '077970.KS', 'SSIA.JK', '4441.TW', 'CASH.MC', '4293.T', '4771.TW', 'AGRO3.SA', '0699.HK', 'WHAUP.BK', '2858.HK', '1691.HK', 'LBW.WA', 'NNNN', 'TTRAK.IS', 'TWFG', '000640.KS', '397030.KQ', 'VGI.BK', '2836.TW', 'PSL.BK', 'ARDT', 'PRSK.TA', '7722.TW', 'PDX.ST', 'DMP.DE', 'OTKAR.IS', '475830.KQ', 'FBYD', '004490.KS', 'ALLIGO-B.ST', '005090.KS']: TypeError("'NoneType' object is not subscriptable")
+['0470.HK', '1377.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$3691.TW: possibly delisted; no timezone found
+$6576.TW: possibly delisted; no timezone found
+$5478.TW: possibly delisted; no timezone found
+$2768.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$5530.TW: possibly delisted; no timezone found
+$EMAT: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$2729.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$5508.TW: possibly delisted; no timezone found
+$4162.TW: possibly delisted; no timezone found
+$INTEAD.ST: possibly delisted; no timezone found
+$7489.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$5213.TW: possibly delisted; no timezone found
+
+30 Failed downloads:
+['SUPA.JK', 'XZO', '036830.KQ', 'TXT.WA', '3369.HK', '1375.HK', '1532.TW', 'RLCO.JK', '3677.HK', '038500.KQ', 'MIKA.JK', 'PRM.BK', '2609.HK', 'TRENJ.IS', '0668.HK', 'AKCNS.IS', '2192.HK', '6579.TW']: TypeError("'NoneType' object is not subscriptable")
+['3691.TW', '6576.TW', '5478.TW', '5530.TW', '5508.TW', '4162.TW', 'INTEAD.ST', '5213.TW']: possibly delisted; no timezone found
+['2768.HK', '2729.HK', '7489.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['EMAT']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$2915.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$XNDU.TO: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+$6535.TW: possibly delisted; no timezone found
+$2692.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$0638.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+$2493.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$0220W0.KS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$9611.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$2691.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$9981.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$AGBK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+
+37 Failed downloads:
+['2915.HK', '0638.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20)
+['XNDU.TO', 'AGBK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759291200, endDate = 1763614800")
+['2655.HK', 'MTDL.JK', 'ALTNY.IS', '6965.TW', 'CLN.WA', 'BKSL.JK', '6790.TW', 'TPIPP.BK', 'SMRA.JK', '078935.KS', 'LYDHO.IS', '002350.KS', '2865.HK', '2659.HK', '2715.HK', '0695.HK', 'SDTTR.IS', 'THANI.BK', '2880.HK', '6550.TW', '5306.TW', '2762.TW', 'LHFG.BK', 'CAML3.SA', 'PNLF.JK', 'OLTH.AT']: TypeError("'NoneType' object is not subscriptable")
+['6535.TW']: possibly delisted; no timezone found
+['2692.HK', '2493.HK', '9611.HK', '2691.HK', '9981.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['0220W0.KS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$3268.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+$8908.TW: possibly delisted; no timezone found
+$0220WL.KS: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")
+$2701.HK: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+
+4 Failed downloads:
+['3268.HK', '2701.HK']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759248000, endDate = 1763568000")
+['8908.TW']: possibly delisted; no timezone found
+['0220WL.KS']: possibly delisted; no price data found  (1d 2025-10-01 -> 2025-11-20) (Yahoo error = "Data doesn't exist for startDate = 1759244400, endDate = 1763564400")

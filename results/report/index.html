@@ -1,0 +1,830 @@
+<style>
+#dash-root .sl { max-width: 80rem; margin-inline: auto; display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+#dash-root .sl-head { display: grid; gap: var(--cds-gap-xs); }
+#dash-root .sl-head h1 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-wrap: balance; }
+#dash-root .sl-take { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.5; }
+#dash-root .sl-meta { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+#dash-root .sl-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
+#dash-root .sl-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; }
+#dash-root .sl-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+#dash-root .sl-tab:hover { color: var(--color-fg); }
+#dash-root .sl-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; border-radius: var(--cds-radius); }
+#dash-root .sl-page { display: grid; gap: var(--cds-gap-lg); }
+#dash-root .sl-page[hidden] { display: none; }
+#dash-root .sl-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+#dash-root .sl-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; display: grid; gap: var(--cds-gap-sm); align-content: start; }
+#dash-root .sl-card h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+#dash-root .sl-section-title { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+#dash-root .sl-note { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 80ch; }
+#dash-root .sl-kpis { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
+#dash-root .sl-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); align-content: start; min-width: 0; }
+#dash-root .sl-kpi .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+#dash-root .sl-kpi .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+#dash-root .sl-kpi .c { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+#dash-root .sl-prose { display: grid; gap: var(--cds-gap-sm); max-width: 78ch; font-size: var(--cds-font-size-body); }
+#dash-root .sl-prose p { margin: 0; line-height: 1.55; }
+#dash-root .sl-prose ol, #dash-root .sl-prose ul { margin: 0; padding-left: 1.3rem; display: grid; gap: var(--cds-gap-xs); line-height: 1.55; }
+#dash-root .sl-prose code { font-size: .92em; }
+#dash-root .sl .n { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+#dash-root .sl-scroll { overflow: auto; max-height: 36rem; }
+#dash-root .sl-xscroll { overflow-x: auto; }
+#dash-root .sl-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+#dash-root .sl-table th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: bottom; }
+#dash-root .sl-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+#dash-root .sl-table .r { text-align: right; white-space: nowrap; }
+#dash-root .sl-table th button { all: unset; cursor: pointer; }
+#dash-root .sl-table th button:focus-visible { outline: 2px solid var(--color-fg); }
+#dash-root .sl-table tr.pick td { background: color-mix(in srgb, var(--color-ok) 9%, transparent); }
+#dash-root .sl-pill { display: inline-block; padding: 0 var(--cds-pad-xs); border-radius: var(--cds-radius); border: 1px solid currentColor; white-space: nowrap; }
+#dash-root .sl-ok { color: var(--color-ok); }
+#dash-root .sl-warn { color: var(--color-warn); }
+#dash-root .sl-bad { color: var(--color-bad); }
+#dash-root .sl-muted { color: var(--color-fg-muted); }
+#dash-root .sl-chart { position: relative; min-height: 14rem; }
+#dash-root .sl-chart svg { display: block; }
+#dash-root .sl-chart text { fill: var(--color-fg-muted); font-size: 11px; font-family: var(--font-anthropic-sans); }
+#dash-root .sl-chart text.lbl { fill: var(--color-fg); }
+#dash-root .sl-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 3; display: grid; gap: 2px; }
+#dash-root .sl-tip .t { color: var(--cds-text-secondary); }
+#dash-root .sl-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; width: fit-content; }
+#dash-root .sl-seg button { appearance: none; border: 0; background: none; font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); color: var(--color-fg-muted); cursor: pointer; }
+#dash-root .sl-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); }
+#dash-root .sl-seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+#dash-root .sl-heat { display: grid; gap: 3px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-width: 36rem; }
+#dash-root .sl-heat .h { color: var(--color-fg-muted); padding: var(--cds-pad-xs); align-self: end; }
+#dash-root .sl-heat .s { padding: var(--cds-pad-xs); align-self: center; }
+#dash-root .sl-heat .cell { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: 4px; background: var(--color-bg); display: grid; }
+#dash-root .sl-heat .cell.pos { background: color-mix(in srgb, var(--color-ok) 18%, transparent); }
+#dash-root .sl-heat .cell.neg { background: color-mix(in srgb, var(--color-bad) 16%, transparent); }
+#dash-root .sl-heat .cell small { color: var(--color-fg-muted); }
+#dash-root .sl-search { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); width: min(100%, 22rem); }
+#dash-root .sl-search:focus-visible { outline: 2px solid var(--color-fg); }
+#dash-root .sl-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; }
+#dash-root .sl-fail { display: flex; align-items: center; justify-content: center; gap: var(--cds-gap-xs); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-height: 10rem; }
+#dash-root .sl-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+#dash-root [data-dash-source-state=empty] { color: transparent; }
+#dash-root [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="sl" id="lab">
+  <header class="sl-head" id="top">
+    <h1>WLS Challenge Strategy Lab</h1>
+    <p class="sl-take">Run a concentrated 12-1 momentum book: five names at the per-company cap, re-ranked every Friday, with no stops. Momentum was the only one of ten pre-registered hypotheses that held up in every sample, and five names gave the best odds of a top-1% finish.</p>
+    <p class="sl-meta">Prices to <span data-source="screen_meta" data-row="0" data-field="as_of" data-fmt="date">—</span> · Trading window <span data-source="rules" data-where="item=start" data-field="value" data-fmt="date">—</span> to <span data-source="rules" data-where="item=end" data-field="value" data-fmt="date">—</span> · Benchmark: Bloomberg World Large, Mid &amp; Small Cap price index (WLS)</p>
+  </header>
+
+  <nav class="sl-tabs" role="tablist" aria-label="Report sections">
+    <button class="sl-tab" role="tab" id="tab-plan" data-tab="plan" aria-controls="plan">Plan</button>
+    <button class="sl-tab" role="tab" id="tab-hypotheses" data-tab="hypotheses" aria-controls="hypotheses">Hypotheses</button>
+    <button class="sl-tab" role="tab" id="tab-robustness" data-tab="robustness" aria-controls="robustness">Robustness</button>
+    <button class="sl-tab" role="tab" id="tab-winrates" data-tab="winrates" aria-controls="winrates">Win rates</button>
+    <button class="sl-tab" role="tab" id="tab-tournament" data-tab="tournament" aria-controls="tournament">Tournament</button>
+    <button class="sl-tab" role="tab" id="tab-screen" data-tab="screen" aria-controls="screen">Today's screen</button>
+  </nav>
+
+  <!-- ===================== PLAN ===================== -->
+  <section class="sl-page" id="plan" role="tabpanel" aria-labelledby="tab-plan">
+    <div class="sl-kpis" id="kpis">
+      <div class="sl-kpi" id="kpi-edge">
+        <span class="k">Momentum top 5 vs universe</span>
+        <span class="v dash-skeleton" data-source="hypotheses" data-where="signal=MOM12_1" data-field="top5_active_pa" data-fmt="spct1">—</span>
+        <span class="c">a year, US 2001–26 · p <span data-source="hypotheses" data-where="signal=MOM12_1" data-field="top5_p" data-fmt="p">—</span></span>
+      </div>
+      <div class="sl-kpi" id="kpi-intl">
+        <span class="k">Out-of-sample: international</span>
+        <span class="v dash-skeleton" data-source="robustness" data-where="signal=MOM12_1&amp;sample_key=intl" data-field="decile_active_pa" data-fmt="spct1">—</span>
+        <span class="c">top decile a year, 2006–26 · p <span data-source="robustness" data-where="signal=MOM12_1&amp;sample_key=intl" data-field="decile_p" data-fmt="p">—</span></span>
+      </div>
+      <div class="sl-kpi" id="kpi-top1">
+        <span class="k">Odds of a top-1% finish</span>
+        <span class="v dash-skeleton" data-source="tournament" data-where="variant=MOM:5" data-field="p_top1" data-fmt="pct1">—</span>
+        <span class="c">five names · twenty names: <span data-source="tournament" data-where="variant=MOM:20" data-field="p_top1" data-fmt="pct1">—</span></span>
+      </div>
+      <div class="sl-kpi" id="kpi-win">
+        <span class="k">Months the top 5 beat the market</span>
+        <span class="v dash-skeleton" data-source="h1_winrates" data-where="key=US 2017-26 | top 5 | month" data-field="win_rate" data-fmt="pct0">—</span>
+        <span class="c">US 2017–26 · winners <span data-source="h1_winrates" data-where="key=US 2017-26 | top 5 | month" data-field="payoff_ratio" data-fmt="mult">—</span> the size of losers</span>
+      </div>
+      <div class="sl-kpi" id="kpi-bar">
+        <span class="k">What first place took</span>
+        <span class="v dash-skeleton" data-source="leaderboard" data-where="key=2025-1" data-field="relative_pct" data-fmt="spct0">—</span>
+        <span class="c">2025 winner · simulated winner median <span data-source="thresholds" data-where="place=1st of 2,600" data-field="median" data-fmt="spct0">—</span></span>
+      </div>
+      <div class="sl-kpi" id="kpi-screen">
+        <span class="k">Stocks screened today</span>
+        <span class="v dash-skeleton" data-source="screen_meta" data-row="0" data-field="eligible" data-fmt="int">—</span>
+        <span class="c">WLS members with clean, liquid prices</span>
+      </div>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-card" id="card-rule">
+        <h2>The rule</h2>
+        <div class="sl-prose">
+          <ol>
+            <li>Universe: every WLS member trading at least $1M a day; US listings priced from $5, others from $1.</li>
+            <li>Rank by 12-1 momentum in US dollars: the return from twelve months ago to one month ago.</li>
+            <li>Skip any name that fell more than 40% last month.</li>
+            <li>Buy the top five at the cap of <span class="n" data-source="rules" data-where="item=max_position" data-field="value" data-fmt="usd0">—</span> each (<span class="n" data-source="rules" data-where="item=max_position_pct" data-field="value" data-fmt="pct0">—</span> of capital).</li>
+            <li>Every Friday after the close, re-rank. Sell holdings that left the top five and buy their replacements.</li>
+            <li>Set no stop-loss or take-profit levels in TMSG. Let winners run.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="sl-card" id="card-why">
+        <h2>Why this rule</h2>
+        <div class="sl-prose">
+          <ul>
+            <li>Momentum is the only hypothesis whose top decile beat the universe significantly in all four samples: US all caps, US large caps, US 2017–26 and international stocks.</li>
+            <li>Its five-stock version beat the US universe by <span class="n" data-source="hypotheses" data-where="signal=MOM12_1" data-field="top5_active_pa" data-fmt="spct1">—</span> a year (bootstrap p <span class="n" data-source="hypotheses" data-where="signal=MOM12_1" data-field="top5_p_boot" data-fmt="p">—</span>), and in US large caps the Romano-Wolf test singles it out from all 36 variants.</li>
+            <li>Concentration is the biggest lever on rank: five names reached the top 1% in <span class="n" data-source="tournament" data-where="variant=MOM:5" data-field="p_top1" data-fmt="pct1">—</span> of <span class="n" data-source="tournament" data-where="variant=MOM:5" data-field="windows" data-fmt="int">—</span> past 25-day windows, ten names in <span class="n" data-source="tournament" data-where="variant=MOM:10" data-field="p_top1" data-fmt="pct1">—</span>, twenty in <span class="n" data-source="tournament" data-where="variant=MOM:20" data-field="p_top1" data-fmt="pct1">—</span>.</li>
+            <li>Re-ranking weekly beat the universe in <span class="n" data-source="tournament" data-where="variant=MOM:5:weekly" data-field="cw_hit" data-fmt="pct0">—</span> of past Oct 12 to Nov 13 windows; buying and holding won in <span class="n" data-source="tournament" data-where="variant=MOM:5" data-field="cw_hit" data-fmt="pct0">—</span>. Twenty windows is a small sample, so treat this as a tie-breaker.</li>
+            <li>Stops did not help: selling at a 15% loss averaged <span class="n" data-source="tournament" data-where="variant=MOM:5:stop" data-field="mean_rel" data-fmt="spct1">—</span> a window against <span class="n" data-source="tournament" data-where="variant=MOM:5" data-field="mean_rel" data-fmt="spct1">—</span> without. Fewer than half of momentum picks win, and the edge comes from the big winners.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sl-card" id="card-book">
+      <h2>Day-one book from the rule</h2>
+      <p class="sl-note">The five highest-momentum names after the 40% filter, from prices to <span data-source="screen_meta" data-row="0" data-field="as_of" data-fmt="date">—</span>. Check each on the Terminal before trading: DES, GP for splits, CACS for corporate actions, EE for the earnings date, N for news. Flags in the last column are judgement prompts, not tested rules.</p>
+      <div class="sl-xscroll">
+        <table class="sl-table" id="tb-book" data-source="screen" data-row-key="bbg">
+          <thead><tr>
+            <th data-field="mom_rank" class="r">Rank</th><th data-field="bbg">Ticker</th><th data-field="name">Company</th><th data-field="country">Market</th><th data-field="sector">Sector</th>
+            <th data-field="mom12_1" class="r">12-1 momentum</th><th data-field="ret_1m" class="r">Last month</th><th data-field="high52" class="r">Of 52w high</th><th data-field="vol63" class="r">Volatility</th><th data-field="next_earnings">Next earnings</th><th data-field="check">Check</th>
+          </tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-card" id="card-risks">
+        <h2>Risks to accept or manage</h2>
+        <div class="sl-prose">
+          <ul>
+            <li>Momentum is in a volatile spell: its six-month volatility is <span class="n" data-source="regime_today" data-where="indicator=Momentum strategy volatility, last 6 months" data-field="value" data-fmt="pct0">—</span> a year against a top-third cut of <span class="n" data-source="regime_today" data-where="indicator=Momentum strategy volatility, last 6 months" data-field="threshold" data-fmt="pct0">—</span>. In that state the five-stock book averaged <span class="n" data-source="regime_states" data-where="state=mom_vol_tercile%3Dhigh" data-field="top5_active_pm" data-fmt="spct1">—</span> a month, against <span class="n" data-source="regime_states" data-where="state=mom_vol_tercile%3Dlow" data-field="top5_active_pm" data-fmt="spct1">—</span> in calm spells. Expect large swings with a thinner edge.</li>
+            <li>The market backdrop helps: SPY is <span class="n" data-source="regime_today" data-where="indicator=SPY return, last 24 months" data-field="value" data-fmt="spct0">—</span> over two years, and momentum lost money only in bear states.</li>
+            <li>Today's list is one theme: memory, optical and substrate makers. A reversal like July 2026 hits all five at once.</li>
+            <li>No systematic five-name book reached +100% in any past window, while 2024's winner made <span class="n" data-source="leaderboard" data-where="key=2024-1" data-field="relative_pct" data-fmt="spct0">—</span>. A top-1% finish is a realistic goal. First place needs luck as well.</li>
+            <li>The backtests use today's WLS members, so they carry survivorship bias. The equal-weight universe beat SPY by <span class="n" data-source="survivorship" data-where="period=2001-08" data-field="gap_pa" data-fmt="spct1">—</span> a year in 2001–08 but only <span class="n" data-source="survivorship" data-where="period=2017-26" data-field="gap_pa" data-fmt="spct1">—</span> in 2017–26, where momentum was strongest.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sl-card" id="card-week">
+        <h2>This week</h2>
+        <div class="sl-prose">
+          <ol>
+            <li>Monday: verify the five names on the Terminal. TMSG rejects anything outside the WLS index.</li>
+            <li>Enter five buys in TMSG at the per-company cap. The debit will be a little under because TMSG buys whole shares.</li>
+            <li>Ask bbgtradecomp@bloomberg.net how orders fill when Korea or Taiwan is closed, before relying on Asian names.</li>
+            <li>Friday after the close: run <code>python research/screen_today.py</code>, then swap out any holding that left the top five.</li>
+            <li>If you are far from the top 1% with two weeks left, the highest-beta book was the only tested way to add risk: it reached the top 1% in <span class="n" data-source="tournament" data-where="variant=BETA:5" data-field="p_top1" data-fmt="pct1">—</span> of windows, but beta showed no reliable edge. Treat it as a deliberate gamble.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HYPOTHESES ===================== -->
+  <section class="sl-page" id="hypotheses" role="tabpanel" aria-labelledby="tab-hypotheses" hidden>
+    <p class="sl-note">Ten hypotheses were fixed before any backtest, each from published research. At every month-end since 2001 each one buys the stocks with the highest signal, holds them a month and is compared with the equal-weighted universe of US WLS members that month. Two exploratory models were added after seeing the results and are labelled as such.</p>
+    <div class="sl-card" id="card-forest">
+      <h2>Five-stock book: active return a year with 95% bootstrap interval</h2>
+      <p class="sl-note">US all caps, 2001–26. An interval that clears zero is a result unlikely to be luck. Momentum is highlighted.</p>
+      <div class="sl-chart dash-skeleton" id="ch-forest" data-source="hypotheses"></div>
+    </div>
+    <div class="sl-card" id="card-hyp">
+      <h2>Every test, every hypothesis</h2>
+      <p class="sl-note">p-values are two-sided. Holm adjusts for testing ten hypotheses at once. The verdict applies one rule across four samples: supported means a significant top-decile edge in at least three of them.</p>
+      <div class="sl-scroll">
+        <table class="sl-table" id="tb-hyp" data-source="hypotheses" data-row-key="signal">
+          <thead><tr>
+            <th data-field="hyp">#</th><th data-field="label">Hypothesis</th><th data-field="verdict">Verdict</th>
+            <th data-field="decile_active_pa" class="r">Decile a year</th><th data-field="decile_p" class="r">p</th><th data-field="decile_p_holm" class="r">Holm p</th><th data-field="decile_p_boot" class="r">Bootstrap p</th><th data-field="decile_p_random" class="r">Random p</th>
+            <th data-field="top5_active_pa" class="r">Top 5 a year</th><th data-field="top5_p" class="r">p</th><th data-field="top5_p_holm" class="r">Holm p</th><th data-field="top5_p_boot" class="r">Bootstrap p</th><th data-field="ic_mean" class="r">Rank IC</th>
+          </tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sl-card" id="card-methods">
+      <h2>How to read the tests</h2>
+      <div class="sl-prose">
+        <ul>
+          <li><b>Newey-West t-test.</b> Is the average monthly return over the universe different from zero, allowing for months that are correlated?</li>
+          <li><b>Stationary bootstrap.</b> Resample blocks of months 5,000 times. The p-value is how often a world with no edge produces a result this large.</li>
+          <li><b>Random-portfolio test.</b> Each month, 2,000 random books of the same size are drawn from the same universe. It only measures stock-picking luck, so any steady tilt (beta, volatility) beats it. Use it to judge skill within one period, and the time-series tests to judge the expected edge.</li>
+          <li><b>Holm and Benjamini-Hochberg.</b> Corrections for running ten tests at once.</li>
+          <li><b>Hansen SPA and Romano-Wolf StepM.</b> Data-snooping tests across all 36 variants tried: is the best one better than the benchmark once you account for having picked it from many?</li>
+          <li><b>Probability of backtest overfitting.</b> Split the history in half 12,870 ways. How often does the best variant in one half land below median in the other?</li>
+          <li><b>Deflated Sharpe ratio.</b> The chance that a Sharpe ratio beats the best of the same number of pure-noise strategies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROBUSTNESS ===================== -->
+  <section class="sl-page" id="robustness" role="tabpanel" aria-labelledby="tab-robustness" hidden>
+    <div class="sl-card" id="card-heat">
+      <div class="sl-row">
+        <h2>Each signal in four samples</h2>
+        <div class="sl-seg" role="group" aria-label="Portfolio size">
+          <button type="button" id="seg-decile" aria-pressed="true">Top decile</button>
+          <button type="button" id="seg-top5" aria-pressed="false">Top 5</button>
+        </div>
+      </div>
+      <p class="sl-note">Active return a year over the equal-weighted universe of each sample. Green and red cells are significant at 5%. International stocks were never used to choose anything, so they are a true out-of-sample test.</p>
+      <div class="sl-xscroll"><div class="sl-chart dash-skeleton" id="ch-heat" data-source="robustness"></div></div>
+    </div>
+    <div class="sl-grid">
+      <div class="sl-card" id="card-growth">
+        <h2>Growth of momentum's lead over the universe</h2>
+        <p class="sl-note">Each line compounds the monthly active return. Log scale; 1× means no lead.</p>
+        <div class="sl-chart dash-skeleton" id="ch-growth" data-source="mom_growth"></div>
+      </div>
+      <div class="sl-card" id="card-null">
+        <h2>Momentum against 2,000 random five-stock books</h2>
+        <p class="sl-note">Average yearly lead of random books drawn from the same US universe every month, against momentum's top five.</p>
+        <div class="sl-chart dash-skeleton" id="ch-null" data-source="random_null hypotheses"></div>
+      </div>
+    </div>
+    <div class="sl-grid">
+      <div class="sl-card" id="card-regime">
+        <h2>When momentum works</h2>
+        <p class="sl-note">Five-stock momentum, average monthly lead by market state. Today's states are highlighted.</p>
+        <div class="sl-chart dash-skeleton" id="ch-regime" data-source="regime_states regime_today"></div>
+        <table class="sl-table" id="tb-regime" data-source="regime_today" data-row-key="indicator">
+          <thead><tr><th data-field="indicator">Indicator today</th><th data-field="value" class="r">Value</th><th data-field="threshold" class="r">Top-third cut</th><th data-field="reading">Reading</th></tr></thead><tbody></tbody>
+        </table>
+      </div>
+      <div class="sl-card" id="card-surv">
+        <h2>Survivorship bias, measured</h2>
+        <p class="sl-note">The data holds today's index members only, so firms that later failed are missing. This is how far the equal-weighted survivor universe ran ahead of SPY a year. The bias fades in recent years, which is why the 2017–26 and large-cap samples matter.</p>
+        <div class="sl-chart dash-skeleton" id="ch-surv" data-source="survivorship"></div>
+      </div>
+    </div>
+    <div class="sl-card" id="card-limits">
+      <h2>Limits of this study</h2>
+      <div class="sl-prose">
+        <ul>
+          <li>Prices come from Yahoo Finance, not Bloomberg. India, Saudi Arabia, Singapore, Malaysia, Chile and the Gulf use different symbols there and are not covered; screen them with EQS on the Terminal.</li>
+          <li>No transaction costs were charged, and every trade fills at the close. TMSG fills about 20 minutes after the order.</li>
+          <li>The benchmark in the backtests is the equal-weighted universe, not the cap-weighted WLS index, so absolute leads are indicative.</li>
+          <li>Simulated rivals pick at random. Real rivals take more risk, so real places need higher scores than the simulation shows.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sl-card" id="card-joint">
+      <h2>Data-snooping checks</h2>
+      <p class="sl-note">Low SPA p-values mean at least one strategy beats the universe even after accounting for how many were tried. A PBO above one half means picking the best backtest is a coin flip.</p>
+      <div class="sl-xscroll">
+        <table class="sl-table" id="tb-joint" data-source="joint_tests" data-row-key="sample,test">
+          <thead><tr><th data-field="sample">Sample</th><th data-field="test">Test</th><th data-field="value" class="r">Result</th><th data-field="detail">Detail</th></tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WIN RATES ===================== -->
+  <section class="sl-page" id="winrates" role="tabpanel" aria-labelledby="tab-winrates" hidden>
+    <p class="sl-note">Win rate is the share of periods in which H1 (12-1 momentum) beat the equal-weighted universe. Month rows score the whole portfolio each month; stock rows score every individual pick.</p>
+    <div class="sl-card" id="card-wr-chart">
+      <h2>How often momentum wins, and by how much</h2>
+      <p class="sl-note">Bars show the win rate; the label adds the payoff ratio, the average win divided by the average loss. A win rate near half still pays when wins are larger.</p>
+      <div class="sl-chart dash-skeleton" id="ch-wr" data-source="h1_winrates"></div>
+    </div>
+    <div class="sl-card" id="card-wr-table">
+      <h2>All win-rate measurements</h2>
+      <div class="sl-scroll">
+        <table class="sl-table" id="tb-wr" data-source="h1_winrates" data-row-key="key">
+          <thead><tr><th data-field="sample">Sample</th><th data-field="portfolio">Portfolio</th><th data-field="level">Scored by</th><th data-field="periods" class="r">Count</th><th data-field="win_rate" class="r">Win rate</th><th data-field="avg_win" class="r">Avg win</th><th data-field="avg_loss" class="r">Avg loss</th><th data-field="payoff_ratio" class="r">Payoff ratio</th><th data-field="mean_active" class="r">Mean lead</th><th data-field="p_nw" class="r">p</th></tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOURNAMENT ===================== -->
+  <section class="sl-page" id="tournament" role="tabpanel" aria-labelledby="tab-tournament" hidden>
+    <p class="sl-note">Each of <span class="n" data-source="tournament" data-where="variant=MOM:5" data-field="windows" data-fmt="int">—</span> past 25-day windows from 2006 was replayed against 2,600 simulated teams holding five random WLS stocks at 20% each, 200 times. Every construction below was scored by where it would have finished. Real teams take more risk than random ones, so real thresholds are higher.</p>
+    <div class="sl-grid">
+      <div class="sl-card" id="card-lb">
+        <h2>What the real leaderboards took</h2>
+        <p class="sl-note">Relative return of the top finishers, 2023–25, on a log scale. Dashed lines are the simulated winner and top-1% scores.</p>
+        <div class="sl-chart dash-skeleton" id="ch-lb" data-source="leaderboard thresholds"></div>
+      </div>
+      <div class="sl-card" id="card-top1">
+        <h2>Odds of a top-1% finish by construction</h2>
+        <p class="sl-note">Share of windows in the top 1% of simulated teams. A random team has 1%. The recommended book is highlighted.</p>
+        <div class="sl-chart dash-skeleton" id="ch-top1" data-source="tournament"></div>
+      </div>
+    </div>
+    <div class="sl-card" id="card-cw">
+      <h2>The actual window, Oct 12 to Nov 13, every year</h2>
+      <p class="sl-note">Lead over the universe for the momentum book, re-ranked weekly against buy-and-hold.</p>
+      <div class="sl-chart dash-skeleton" id="ch-cw" data-source="comp_windows"></div>
+    </div>
+    <div class="sl-card" id="card-tour">
+      <h2>Every construction tested</h2>
+      <p class="sl-note">Leads are per 25-day window. The last two columns use only the 20 Oct 12 to Nov 13 windows. Click a header to sort.</p>
+      <div class="sl-scroll">
+        <table class="sl-table" id="tb-tour" data-source="tournament" data-row-key="variant">
+          <thead><tr>
+            <th data-field="label">Construction</th><th data-field="windows" class="r">Windows</th><th data-field="mean_rel" class="r">Mean lead</th><th data-field="median_rel" class="r">Median lead</th><th data-field="sd" class="r">Spread</th>
+            <th data-field="p_top10" class="r">Top 10%</th><th data-field="p_top1" class="r">Top 1%</th><th data-field="p_ge36" class="r">≥ +36%</th><th data-field="p_ge50" class="r">≥ +50%</th><th data-field="p_ge64" class="r">≥ +64%</th><th data-field="p_ge100" class="r">≥ +100%</th>
+            <th data-field="cw_mean" class="r">Oct–Nov mean</th><th data-field="cw_hit" class="r">Oct–Nov wins</th>
+          </tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sl-card" id="card-thr">
+      <h2>Simulated scores needed for each place</h2>
+      <p class="sl-note">Lead over the universe at each place among 2,600 random teams, across past windows.</p>
+      <table class="sl-table" id="tb-thr" data-source="thresholds" data-row-key="place">
+        <thead><tr><th data-field="place">Place</th><th data-field="median" class="r">Typical window</th><th data-field="p75" class="r">One window in four</th><th data-field="p90" class="r">One window in ten</th></tr></thead><tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN ===================== -->
+  <section class="sl-page" id="screen" role="tabpanel" aria-labelledby="tab-screen" hidden>
+    <div class="sl-card" id="card-screen">
+      <div class="sl-row">
+        <h2>Top 40 by 12-1 momentum, global WLS</h2>
+        <input class="sl-search" id="screen-search" type="search" placeholder="Filter by ticker, name, market or sector" aria-label="Filter the screen">
+      </div>
+      <p class="sl-note">Prices to <span data-source="screen_meta" data-row="0" data-field="as_of" data-fmt="date">—</span>, in US dollars. Rule picks are shaded. EAR is the abnormal return on the heaviest-volume day of the last month. Earnings dates come from Yahoo and can be missing; confirm them with EE.</p>
+      <div class="sl-scroll">
+        <table class="sl-table" id="tb-screen" data-source="screen" data-row-key="bbg">
+          <thead><tr>
+            <th data-field="mom_rank" class="r">Rank</th><th data-field="bbg">Ticker</th><th data-field="name">Company</th><th data-field="country">Market</th><th data-field="sector">Sector</th>
+            <th data-field="price_usd" class="r">Price</th><th data-field="adv_usd_m" class="r">Daily value</th><th data-field="mom12_1" class="r">12-1 momentum</th><th data-field="ret_1m" class="r">Last month</th><th data-field="ret_5d" class="r">Last week</th>
+            <th data-field="high52" class="r">Of 52w high</th><th data-field="ear" class="r">EAR</th><th data-field="vol63" class="r">Volatility</th><th data-field="beta" class="r">Beta</th><th data-field="next_earnings">Next earnings</th><th data-field="rule_pick">Rule pick</th><th data-field="check">Check</th>
+          </tr></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const sign = (v, s) => (v > 0 ? '+' : '') + s;
+  const F = {
+    spct0: (v) => sign(v, d3.format(',.0%')(v)),
+    spct1: (v) => sign(v, d3.format(',.1%')(v)),
+    pct0: (v) => d3.format('.0%')(v),
+    pct1: (v) => d3.format('.1%')(v),
+    p: (v) => (v < 0.001 ? '<0.001' : d3.format('.3f')(v)),
+    num2: (v) => d3.format('.2f')(v),
+    num3: (v) => d3.format('.3f')(v),
+    int: (v) => d3.format(',')(v),
+    usd0: (v) => '$' + d3.format(',')(Math.round(v)),
+    usd2: (v) => '$' + d3.format(',.2f')(v),
+    usdm: (v) => '$' + d3.format(',.1f')(v) + 'M',
+    mult: (v) => d3.format('.2f')(v) + '×',
+    date: (v) => d3.utcFormat('%b %-d, %Y')(new Date(String(v).slice(0, 10) + 'T00:00:00Z')),
+    bool: (v) => (v ? 'Yes' : 'No'),
+    text: (v) => String(v),
+  };
+  const fmtVal = (f, v) => (v == null || v === '' ? '—' : F[f](v));
+
+  const data = (id) => dash.data(id);
+  const rows = (id) => (data(id).status === 'ok' ? data(id).data : []);
+  const match = (r, where) => where.split('&').every((kv) => {
+    const i = kv.indexOf('=');
+    return String(r[decodeURIComponent(kv.slice(0, i))]) === decodeURIComponent(kv.slice(i + 1));
+  });
+
+  function fillMarks() {
+    $$('[data-fmt][data-source]').forEach((el) => {
+      const d = data(el.dataset.source);
+      if (d.status !== 'ok') { if (d.status === 'error' || d.status === 'missing') { el.textContent = '—'; el.classList.remove('dash-skeleton'); } return; }
+      const r = el.dataset.where ? d.data.find((x) => match(x, el.dataset.where)) : d.data[+(el.dataset.row || 0)];
+      el.textContent = fmtVal(el.dataset.fmt, r ? r[el.dataset.field] : null);
+      el.classList.remove('dash-skeleton');
+    });
+  }
+
+  // ---------- chart helpers ----------
+  const visible = (el) => !el.closest('[hidden]') && el.clientWidth > 0;
+  function ready(el, ids) {
+    const st = ids.map((id) => data(id).status);
+    if (st.every((s) => s === 'ok')) { el.classList.remove('dash-skeleton'); return true; }
+    if (st.some((s) => s === 'error' || s === 'missing')) {
+      el.classList.remove('dash-skeleton');
+      const f = document.createElement('div'); f.className = 'sl-fail'; f.textContent = 'Failed to load';
+      el.replaceChildren(f);
+    }
+    return false;
+  }
+  function svgFor(el, h) {
+    const W = Math.max(280, Math.floor(el.clientWidth));
+    let svg = d3.select(el).select('svg');
+    if (svg.empty()) { el.querySelector('.sl-fail')?.remove(); svg = d3.select(el).append('svg'); }
+    svg.attr('width', '100%').attr('height', h).attr('viewBox', `0 0 ${W} ${h}`).attr('preserveAspectRatio', 'xMinYMin meet');
+    svg.selectAll('*').remove();
+    return [svg, W];
+  }
+  function textW(svg, s, cls = 'lbl') {
+    const t = svg.append('text').attr('class', cls).text(s);
+    const w = t.node().getComputedTextLength(); t.remove(); return w;
+  }
+  function fit(svg, s, maxW) {
+    if (textW(svg, s) <= maxW) return s;
+    let lo = 0, hi = s.length;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (textW(svg, s.slice(0, mid) + '…') <= maxW) lo = mid; else hi = mid - 1; }
+    return s.slice(0, lo) + '…';
+  }
+  function styleAxis(g, grid = true) {
+    g.attr('font-size', null).attr('font-family', null);
+    g.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+    g.selectAll('.tick line').attr('stroke', grid ? 'var(--cds-chart-grid)' : 'var(--cds-chart-axis)');
+    g.selectAll('.tick text').attr('fill', 'var(--color-fg-muted)');
+  }
+  function tip(el) {
+    let t = el.querySelector('.sl-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'sl-tip'; t.hidden = true; el.append(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); if (i === 0) d.className = 't'; d.textContent = l; return d; }));
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+        if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 14);
+        if (y + t.offsetHeight > r.height) y = Math.max(0, ev.clientY - r.top - t.offsetHeight - 14);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  const C0 = () => dash.colors[0], C1 = () => dash.colors[1], C2 = () => dash.colors[2];
+  const MUTED = 'var(--cds-chart-muted)';
+
+  // ---------- charts ----------
+  function drawForest() {
+    const el = $('#ch-forest'); if (!visible(el) || !ready(el, ['hypotheses'])) return;
+    const d = rows('hypotheses').filter((r) => r.top5_ci_lo_pa != null);
+    const rowH = 30, h = d.length * rowH + 34;
+    const [svg, W] = svgFor(el, h);
+    const lab = (r) => `${r.hyp === 'Exploratory' ? 'Expl.' : r.hyp} ${r.label}`;
+    const lw = Math.min(W * 0.42, d3.max(d, (r) => textW(svg, lab(r)))) + 8;
+    const x = d3.scaleLinear([Math.min(0, d3.min(d, (r) => r.top5_ci_lo_pa)), d3.max(d, (r) => r.top5_ci_hi_pa)], [lw + 10, W - 16]).nice();
+    const ax = svg.append('g').attr('transform', `translate(0,${h - 22})`)
+      .call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - lw) / 80))).tickFormat((v) => sign(v, d3.format('.0%')(v))).tickSize(-(h - 26)));
+    styleAxis(ax);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', h - 22).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${6 + i * rowH + rowH / 2})`);
+    const col = (r) => (r.signal === 'MOM12_1' ? C0() : MUTED);
+    g.append('text').attr('class', 'lbl').attr('x', lw).attr('text-anchor', 'end').attr('dy', '0.32em').text((r) => fit(svg, lab(r), lw - 4));
+    g.append('line').attr('x1', (r) => x(r.top5_ci_lo_pa)).attr('x2', (r) => x(r.top5_ci_hi_pa)).attr('stroke', col).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (r) => x(r.top5_active_pa)).attr('r', 4.5).attr('fill', col);
+    g.append('rect').attr('x', 0).attr('y', -rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('mousemove', (ev, r) => t.show(ev, [lab(r), `Lead a year ${F.spct1(r.top5_active_pa)}`, `95% interval ${F.spct1(r.top5_ci_lo_pa)} to ${F.spct1(r.top5_ci_hi_pa)}`, `p ${F.p(r.top5_p)} · verdict ${r.verdict}`]))
+      .on('mouseleave', () => t.hide());
+  }
+
+  let heatMode = 'decile';
+  function drawHeat() {
+    const el = $('#ch-heat'); if (!visible(el) || !ready(el, ['robustness'])) return;
+    const d = rows('robustness');
+    const samples = [...new Map(d.map((r) => [r.sample_key, r.sample])).entries()];
+    const sigs = [...new Map(d.map((r) => [r.signal, r.label])).entries()];
+    const a = heatMode === 'decile' ? 'decile_active_pa' : 'top5_active_pa';
+    const p = heatMode === 'decile' ? 'decile_p' : 'top5_p';
+    const grid = document.createElement('div');
+    grid.className = 'sl-heat';
+    grid.style.gridTemplateColumns = `minmax(10rem, 1.5fr) repeat(${samples.length}, minmax(6.5rem, 1fr))`;
+    const add = (cls, txt) => { const c = document.createElement('div'); c.className = cls; c.textContent = txt; grid.append(c); return c; };
+    add('h', 'Signal');
+    samples.forEach(([, lab]) => add('h', lab));
+    sigs.forEach(([sig, lab]) => {
+      add('s', lab);
+      samples.forEach(([key]) => {
+        const r = d.find((x) => x.signal === sig && x.sample_key === key);
+        const c = document.createElement('div');
+        if (!r) { c.className = 'cell'; c.textContent = '—'; grid.append(c); return; }
+        c.className = 'cell' + (r[p] < 0.05 ? (r[a] > 0 ? ' pos' : ' neg') : '');
+        const b = document.createElement('span'); b.textContent = fmtVal('spct1', r[a]);
+        const s = document.createElement('small'); s.textContent = 'p ' + fmtVal('p', r[p]);
+        c.append(b, s); grid.append(c);
+      });
+    });
+    el.replaceChildren(grid);
+  }
+  [['#seg-decile', 'decile'], ['#seg-top5', 'top5']].forEach(([sel, mode]) => {
+    $(sel).addEventListener('click', () => {
+      heatMode = mode;
+      $('#seg-decile').setAttribute('aria-pressed', String(mode === 'decile'));
+      $('#seg-top5').setAttribute('aria-pressed', String(mode === 'top5'));
+      drawHeat();
+    });
+  });
+
+  function drawGrowth() {
+    const el = $('#ch-growth'); if (!visible(el) || !ready(el, ['mom_growth'])) return;
+    const parse = d3.utcParse('%Y-%m');
+    const d = rows('mom_growth').map((r) => ({ ...r, date: parse(r.month) }));
+    const series = [['us_top5', 'US top 5', C0()], ['us_decile', 'US top decile', C1()], ['intl_decile', 'Intl top decile', C2()]];
+    const h = 280;
+    const [svg, W] = svgFor(el, h);
+    const ends = series.map(([k, n, c]) => { const last = [...d].reverse().find((r) => r[k] != null); return { k, n, c, v: last ? last[k] : null, date: last ? last.date : null }; }).filter((e) => e.v != null);
+    const endW = d3.max(ends, (e) => textW(svg, `${e.n} ${F.mult(e.v)}`)) + 12;
+    const M = { t: 10, r: Math.min(endW, W * 0.42), b: 24, l: 40 };
+    const x = d3.scaleUtc(d3.extent(d, (r) => r.date), [M.l, W - M.r]);
+    const vals = d.flatMap((r) => series.map(([k]) => r[k])).filter((v) => v != null && v > 0);
+    const y = d3.scaleLog([Math.min(0.5, d3.min(vals)), d3.max(vals)], [h - M.b, M.t]).nice();
+    const gy = svg.append('g').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5, (v) => d3.format('~g')(v) + '×').tickSize(-(W - M.l - M.r)));
+    styleAxis(gy);
+    const gx = svg.append('g').attr('transform', `translate(0,${h - M.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - M.l - M.r) / 90))));
+    styleAxis(gx, false);
+    svg.append('line').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(1)).attr('y2', y(1)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    series.forEach(([k, , c]) => {
+      svg.append('path').datum(d.filter((r) => r[k] != null)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2)
+        .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r[k])));
+    });
+    const placed = ends.map((e) => ({ ...e, y: y(e.v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < placed.length; i++) if (placed[i].y - placed[i - 1].y < 14) placed[i].y = placed[i - 1].y + 14;
+    placed.forEach((e) => {
+      svg.append('circle').attr('cx', x(e.date)).attr('cy', y(e.v)).attr('r', 3).attr('fill', e.c);
+      svg.append('text').attr('class', 'lbl').attr('x', x(e.date) + 6).attr('y', e.y).attr('dy', '0.32em').text(`${e.n} ${F.mult(e.v)}`);
+    });
+    const t = tip(el);
+    const rule = svg.append('line').attr('y1', M.t).attr('y2', h - M.b).attr('stroke', 'var(--cds-chart-axis)').attr('opacity', 0);
+    const bis = d3.bisector((r) => r.date).center;
+    svg.append('rect').attr('x', M.l).attr('y', M.t).attr('width', Math.max(0, W - M.l - M.r)).attr('height', h - M.t - M.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const r = d[bis(d, x.invert(d3.pointer(ev)[0]))];
+        rule.attr('x1', x(r.date)).attr('x2', x(r.date)).attr('opacity', 1);
+        t.show(ev, [d3.utcFormat('%b %Y')(r.date), ...series.filter(([k]) => r[k] != null).map(([k, n]) => `${n} ${F.mult(r[k])}`)]);
+      })
+      .on('mouseleave', () => { rule.attr('opacity', 0); t.hide(); });
+  }
+
+  function drawNull() {
+    const el = $('#ch-null'); if (!visible(el) || !ready(el, ['random_null', 'hypotheses'])) return;
+    const vals = rows('random_null').map((r) => r.active_pa);
+    const mom = rows('hypotheses').find((r) => r.signal === 'MOM12_1');
+    const strat = mom ? mom.top5_active_pa : null;
+    const h = 230;
+    const [svg, W] = svgFor(el, h);
+    const M = { t: 28, r: 16, b: 24, l: 16 };
+    const x = d3.scaleLinear([Math.min(d3.min(vals), 0), Math.max(d3.max(vals), strat ?? 0)], [M.l, W - M.r]).nice();
+    const bins = d3.bin().domain(x.domain()).thresholds(48)(vals);
+    const y = d3.scaleLinear([0, d3.max(bins, (b) => b.length)], [h - M.b, M.t]);
+    const gx = svg.append('g').attr('transform', `translate(0,${h - M.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((v) => sign(v, d3.format('.0%')(v))));
+    styleAxis(gx, false);
+    svg.append('g').selectAll('rect').data(bins).join('rect')
+      .attr('x', (b) => x(b.x0) + 0.5).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0) - 1))
+      .attr('y', (b) => y(b.length)).attr('height', (b) => y(0) - y(b.length)).attr('fill', MUTED).attr('rx', 1);
+    if (strat != null) {
+      svg.append('line').attr('x1', x(strat)).attr('x2', x(strat)).attr('y1', M.t - 6).attr('y2', h - M.b).attr('stroke', C0()).attr('stroke-width', 2);
+      const lbl = `Momentum top 5 ${F.spct1(strat)}`;
+      const lw = textW(svg, lbl);
+      const lx = Math.min(W - M.r - lw, Math.max(M.l, x(strat) - lw / 2));
+      svg.append('text').attr('class', 'lbl').attr('x', lx).attr('y', M.t - 12).text(lbl);
+      const beaten = vals.filter((v) => v < strat).length / vals.length;
+      svg.append('text').attr('x', M.l).attr('y', 12).text(`Random books: ${F.int(vals.length)} · momentum beat ${F.pct1(beaten)}`);
+    }
+  }
+
+  function drawRegime() {
+    const el = $('#ch-regime'); if (!visible(el) || !ready(el, ['regime_states', 'regime_today'])) return;
+    const d = rows('regime_states');
+    const now = new Set(rows('regime_today').map((r) => r.state));
+    const nice = { 'bear=False': 'Bull market (SPY up over 24m)', 'bear=True': 'Bear market (SPY down over 24m)',
+      'mkt_vol_tercile=low': 'Market volatility: low third', 'mkt_vol_tercile=mid': 'Market volatility: middle third', 'mkt_vol_tercile=high': 'Market volatility: high third',
+      'mom_vol_tercile=low': 'Momentum volatility: low third', 'mom_vol_tercile=mid': 'Momentum volatility: middle third', 'mom_vol_tercile=high': 'Momentum volatility: high third' };
+    const rowH = 26, h = d.length * rowH + 30;
+    const [svg, W] = svgFor(el, h);
+    const lab = (r) => nice[r.state] || r.state;
+    const lw = Math.min(W * 0.5, d3.max(d, (r) => textW(svg, lab(r)))) + 8;
+    const vmax = d3.max(d, (r) => Math.abs(r.top5_active_pm));
+    const x = d3.scaleLinear([-vmax, vmax], [lw + 8, W - 54]).nice();
+    const gx = svg.append('g').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => sign(v, d3.format('.0%')(v))).tickSize(-(h - 26)));
+    styleAxis(gx);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', h - 22).attr('stroke', 'var(--cds-chart-axis)');
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${4 + i * rowH})`);
+    g.append('text').attr('class', 'lbl').attr('x', lw).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .attr('font-weight', (r) => (now.has(r.state) ? 600 : 400)).text((r) => fit(svg, lab(r), lw - 4));
+    g.append('rect').attr('x', (r) => x(Math.min(0, r.top5_active_pm))).attr('width', (r) => Math.abs(x(r.top5_active_pm) - x(0)))
+      .attr('y', 5).attr('height', rowH - 10).attr('rx', 3).attr('fill', (r) => (now.has(r.state) ? C0() : MUTED));
+    g.append('text').attr('x', (r) => x(r.top5_active_pm) + (r.top5_active_pm >= 0 ? 4 : -4)).attr('text-anchor', (r) => (r.top5_active_pm >= 0 ? 'start' : 'end'))
+      .attr('y', rowH / 2).attr('dy', '0.32em').text((r) => F.spct1(r.top5_active_pm));
+  }
+
+  function drawBars(el, d, labelOf, valueOf, opts = {}) {
+    const rowH = opts.rowH || 26, h = d.length * rowH + 30;
+    const [svg, W] = svgFor(el, h);
+    const lw = Math.min(W * 0.5, d3.max(d, (r) => textW(svg, labelOf(r)))) + 8;
+    const endW = opts.endText ? d3.max(d, (r) => textW(svg, opts.endText(r), '')) + 10 : 50;
+    const lo = Math.min(0, d3.min(d, valueOf)), hi = Math.max(opts.min || 0, d3.max(d, valueOf));
+    const x = d3.scaleLinear([lo, hi], [lw + 8, W - endW]).nice();
+    const gx = svg.append('g').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - lw - endW) / 70))).tickFormat(opts.tick || ((v) => d3.format('.0%')(v))).tickSize(-(h - 26)));
+    styleAxis(gx);
+    if (opts.ref != null) svg.append('line').attr('x1', x(opts.ref)).attr('x2', x(opts.ref)).attr('y1', 0).attr('y2', h - 22).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${4 + i * rowH})`);
+    g.append('text').attr('class', 'lbl').attr('x', lw).attr('y', rowH / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => fit(svg, labelOf(r), lw - 4));
+    g.append('rect').attr('x', (r) => x(Math.min(0, valueOf(r)))).attr('width', (r) => Math.abs(x(valueOf(r)) - x(0)))
+      .attr('y', 5).attr('height', rowH - 10).attr('rx', 3).attr('fill', (r) => (opts.hi && opts.hi(r) ? C0() : MUTED));
+    g.append('text').attr('x', (r) => x(Math.max(0, valueOf(r))) + 4).attr('y', rowH / 2).attr('dy', '0.32em').text((r) => (opts.endText ? opts.endText(r) : F.pct1(valueOf(r))));
+    return svg;
+  }
+
+  function drawSurv() {
+    const el = $('#ch-surv'); if (!visible(el) || !ready(el, ['survivorship'])) return;
+    drawBars(el, rows('survivorship'), (r) => r.period, (r) => r.gap_pa, { endText: (r) => F.spct1(r.gap_pa), tick: (v) => sign(v, d3.format('.0%')(v)), rowH: 32 });
+  }
+
+  function drawWinRates() {
+    const el = $('#ch-wr'); if (!visible(el) || !ready(el, ['h1_winrates'])) return;
+    const d = rows('h1_winrates').filter((r) => r.win_rate != null && !String(r.portfolio).includes(','));
+    drawBars(el, d, (r) => `${r.sample} · ${r.portfolio} · by ${r.level}`, (r) => r.win_rate,
+      { ref: 0.5, min: 0.7, endText: (r) => `${F.pct0(r.win_rate)} · ${F.mult(r.payoff_ratio)}`, hi: (r) => r.portfolio === 'top 5' });
+  }
+
+  function drawTop1() {
+    const el = $('#ch-top1'); if (!visible(el) || !ready(el, ['tournament'])) return;
+    const d = [...rows('tournament')].sort((a, b) => b.p_top1 - a.p_top1);
+    drawBars(el, d, (r) => r.label, (r) => r.p_top1, { ref: 0.01, rowH: 22, endText: (r) => F.pct1(r.p_top1), hi: (r) => r.variant === 'MOM:5:weekly' });
+  }
+
+  function drawLeaderboard() {
+    const el = $('#ch-lb'); if (!visible(el) || !ready(el, ['leaderboard', 'thresholds'])) return;
+    const d = rows('leaderboard');
+    const thr = rows('thresholds');
+    const years = [...new Set(d.map((r) => r.year))].sort((a, b) => b - a);
+    const rowH = 54, h = years.length * rowH + 50;
+    const [svg, W] = svgFor(el, h);
+    const M = { l: 44, r: 16, t: 26, b: 24 };
+    const refs = [['1st of 2,600', 'Simulated winner'], ['Top 1% (26th)', 'Simulated top 1%']].map(([p, n]) => ({ n, v: (thr.find((r) => r.place === p) || {}).median })).filter((r) => r.v);
+    const x = d3.scaleLog([0.1, d3.max(d, (r) => r.relative_pct) * 1.15], [M.l, W - M.r]);
+    const gx = svg.append('g').attr('transform', `translate(0,${h - M.b})`).call(d3.axisBottom(x).ticks(5, (v) => sign(v, d3.format('.0%')(v))).tickSize(-(h - M.b - M.t + 6)));
+    styleAxis(gx);
+    refs.forEach((r, i) => {
+      svg.append('line').attr('x1', x(r.v)).attr('x2', x(r.v)).attr('y1', M.t - 6).attr('y2', h - M.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      svg.append('text').attr('x', x(r.v) + (i ? -4 : 4)).attr('text-anchor', i ? 'end' : 'start').attr('y', M.t - 10).text(`${r.n} ${F.spct0(r.v)}`);
+    });
+    const y = (yr) => M.t + years.indexOf(yr) * rowH + rowH / 2;
+    years.forEach((yr) => svg.append('text').attr('class', 'lbl').attr('x', 4).attr('y', y(yr)).attr('dy', '0.32em').text(yr));
+    const t = tip(el);
+    svg.append('g').selectAll('circle').data(d).join('circle')
+      .attr('cx', (r) => x(r.relative_pct)).attr('cy', (r) => y(r.year)).attr('r', (r) => (r.rank === 1 ? 7 : 5))
+      .attr('fill', (r) => (r.rank === 1 ? C0() : MUTED)).attr('fill-opacity', 0.9)
+      .on('mousemove', (ev, r) => t.show(ev, [`${r.year} · #${r.rank}`, `${r.team} (${r.school})`, `Relative ${F.spct0(r.relative_pct)} · ${F.usd0(r.relative_usd)}`]))
+      .on('mouseleave', () => t.hide());
+  }
+
+  function drawCompWindows() {
+    const el = $('#ch-cw'); if (!visible(el) || !ready(el, ['comp_windows'])) return;
+    const d = rows('comp_windows');
+    const keys = [['MOM_5_weekly', 'Re-ranked weekly', C0()], ['MOM_5', 'Buy and hold', MUTED]];
+    const h = 260;
+    const [svg, W] = svgFor(el, h);
+    const M = { t: 24, r: 12, b: 24, l: 44 };
+    const x0 = d3.scaleBand(d.map((r) => r.year), [M.l, W - M.r]).padding(0.2);
+    const x1 = d3.scaleBand(keys.map((k) => k[0]), [0, x0.bandwidth()]).padding(0.08);
+    const vals = d.flatMap((r) => keys.map(([k]) => r[k])).filter((v) => v != null);
+    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [h - M.b, M.t]).nice();
+    const gy = svg.append('g').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => sign(v, d3.format('.0%')(v))).tickSize(-(W - M.l - M.r)));
+    styleAxis(gy);
+    const step = Math.ceil(d.length / Math.max(1, Math.floor((W - M.l - M.r) / 44)));
+    const gx = svg.append('g').attr('transform', `translate(0,${h - M.b})`).call(d3.axisBottom(x0).tickValues(d.map((r) => r.year).filter((v, i) => i % step === 0)).tickSize(0));
+    styleAxis(gx, false); gx.select('.domain').remove();
+    svg.append('line').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r) => `translate(${x0(r.year)},0)`);
+    keys.forEach(([k, , c]) => {
+      g.append('rect').attr('x', x1(k)).attr('width', Math.min(32, x1.bandwidth()))
+        .attr('y', (r) => y(Math.max(0, r[k] ?? 0))).attr('height', (r) => Math.abs(y(r[k] ?? 0) - y(0))).attr('rx', 2).attr('fill', c);
+    });
+    g.append('rect').attr('width', x0.bandwidth()).attr('y', M.t).attr('height', h - M.t - M.b).attr('fill', 'transparent')
+      .on('mousemove', (ev, r) => t.show(ev, [String(r.year), ...keys.map(([k, n]) => `${n} ${fmtVal('spct1', r[k])}`), `Simulated winner ${fmtVal('spct0', r.win)}`]))
+      .on('mouseleave', () => t.hide());
+    let lx = M.l;
+    keys.forEach(([, n, c]) => {
+      svg.append('rect').attr('x', lx).attr('y', 4).attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', c);
+      svg.append('text').attr('class', 'lbl').attr('x', lx + 14).attr('y', 9).attr('dy', '0.32em').text(n);
+      lx += 14 + textW(svg, n) + 16;
+    });
+  }
+
+  // ---------- tables ----------
+  const sortState = {};
+  function cellText(field, v, r, tableId) {
+    const pct1 = ['decile_active_pa', 'top5_active_pa', 'mean_rel', 'median_rel', 'cw_mean', 'avg_win', 'avg_loss', 'mean_active', 'ret_1m', 'ret_5d', 'ear'];
+    if (v == null || v === '') return '—';
+    if (field === 'value' && tableId === 'tb-joint') return r.kind === 'count' ? F.int(v) : r.kind === 'p-value' ? F.p(v) : F.num3(v);
+    if (field === 'value' || field === 'threshold') return tableId === 'tb-regime' ? (r.indicator.includes('return') ? F.spct0(v) : F.pct0(v)) : String(v);
+    if (field.endsWith('_p') || field.startsWith('p_nw') || field === 'decile_p_holm' || field === 'top5_p_holm' || field === 'decile_p_boot' || field === 'top5_p_boot' || field === 'decile_p_random') return F.p(v);
+    if (field === 'decile_p' || field === 'top5_p') return F.p(v);
+    if (pct1.includes(field)) return F.spct1(v);
+    if (['median', 'p75', 'p90'].includes(field)) return F.spct1(v);
+    if (field === 'mom12_1') return F.spct0(v);
+    if (['win_rate', 'p_top10', 'p_top1', 'p_ge20', 'p_ge36', 'p_ge50', 'p_ge64', 'p_ge100', 'cw_hit', 'high52', 'vol63', 'sd'].includes(field)) return F.pct0(v);
+    if (['payoff_ratio'].includes(field)) return F.mult(v);
+    if (['ic_mean', 'beta'].includes(field)) return F.num3(v).replace(/0+$/, '').replace(/\.$/, '');
+    if (field === 'price_usd') return F.usd2(v);
+    if (field === 'adv_usd_m') return F.usdm(v);
+    if (['next_earnings', 'ear_date'].includes(field)) return F.date(v);
+    if (field === 'rule_pick') return v ? 'Yes' : '';
+    if (typeof v === 'number') return Number.isInteger(v) ? F.int(v) : F.num2(v);
+    return String(v);
+  }
+  function renderTable(table, list) {
+    const ths = $$('thead th', table);
+    const keyCols = table.dataset.rowKey.split(',');
+    const tbody = table.tBodies[0];
+    tbody.replaceChildren(...list.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = keyCols.length > 1 ? keyCols.map((k) => encodeURIComponent(r[k])).join(',') : String(r[keyCols[0]]);
+      if (r.rule_pick) tr.className = 'pick';
+      ths.forEach((th) => {
+        const td = document.createElement('td');
+        const f = th.dataset.field;
+        if (th.classList.contains('r')) td.className = 'r';
+        if (f === 'verdict') {
+          const s = document.createElement('span');
+          s.className = 'sl-pill ' + ({ Supported: 'sl-ok', 'Partly supported': 'sl-warn', 'Opposite sign': 'sl-bad' }[r[f]] || 'sl-muted');
+          s.textContent = r[f]; td.append(s);
+        } else {
+          td.textContent = cellText(f, r[f], r, table.id);
+        }
+        tr.append(td);
+      });
+      return tr;
+    }));
+  }
+  function sortable(table) {
+    $$('thead th', table).forEach((th) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = th.textContent; th.replaceChildren(b);
+      b.addEventListener('click', () => {
+        const s = sortState[table.id] || {};
+        const dir = s.field === th.dataset.field && s.dir === 'desc' ? 'asc' : 'desc';
+        sortState[table.id] = { field: th.dataset.field, dir };
+        $$('thead th', table).forEach((x) => x.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+        drawTables();
+      });
+    });
+  }
+  function sorted(tableId, list) {
+    const s = sortState[tableId]; if (!s) return list;
+    const m = s.dir === 'asc' ? 1 : -1;
+    return [...list].sort((a, b) => {
+      const x = a[s.field], y = b[s.field];
+      if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * m;
+    });
+  }
+  ['tb-hyp', 'tb-tour', 'tb-screen', 'tb-wr'].forEach((id) => sortable($('#' + id)));
+  const search = $('#screen-search');
+  search.addEventListener('input', () => drawTables());
+
+  function drawTables() {
+    const tbl = (id, ds, filter = (r) => true) => {
+      const table = $('#' + id);
+      if (data(ds).status !== 'ok') return;
+      renderTable(table, sorted(id, rows(ds).filter(filter)));
+    };
+    tbl('tb-book', 'screen', (r) => r.rule_pick);
+    tbl('tb-hyp', 'hypotheses');
+    tbl('tb-joint', 'joint_tests');
+    tbl('tb-regime', 'regime_today');
+    tbl('tb-wr', 'h1_winrates');
+    tbl('tb-tour', 'tournament');
+    tbl('tb-thr', 'thresholds');
+    const q = search.value.trim().toLowerCase();
+    tbl('tb-screen', 'screen', (r) => !q || [r.bbg, r.name, r.country, r.sector, r.industry].some((v) => String(v ?? '').toLowerCase().includes(q)));
+  }
+
+  // ---------- tabs ----------
+  const tabs = $$('.sl-tab');
+  const pages = $$('.sl-page');
+  function show(id, link = true) {
+    if (!pages.some((p) => p.id === id)) id = 'plan';
+    pages.forEach((p) => { p.hidden = p.id !== id; });
+    tabs.forEach((t) => { t.setAttribute('aria-selected', String(t.dataset.tab === id)); t.tabIndex = t.dataset.tab === id ? 0 : -1; });
+    if (link) dash.setLink(id);
+    draw();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.tab));
+    t.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.dataset.tab);
+    });
+  });
+
+  function draw() {
+    fillMarks();
+    drawTables();
+    [drawForest, drawHeat, drawGrowth, drawNull, drawRegime, drawSurv, drawWinRates, drawTop1, drawLeaderboard, drawCompWindows].forEach((fn) => fn());
+  }
+  dash.onData(draw);
+  show(location.hash.slice(1) || 'plan', false);
+})();
+</script>

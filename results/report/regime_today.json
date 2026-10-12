@@ -1,0 +1,26 @@
+[
+{
+"indicator": "SPY return, last 24 months",
+"value": 0.34901408248132215,
+"threshold": 0.0,
+"reading": "Bull state",
+"good": true,
+"state": "bear=False"
+},
+{
+"indicator": "SPY volatility, last 126 days",
+"value": 0.12057738615792063,
+"threshold": 0.1792719253603028,
+"reading": "Mid third of history",
+"good": true,
+"state": "mkt_vol_tercile=mid"
+},
+{
+"indicator": "Momentum strategy volatility, last 6 months",
+"value": 0.3246630296109293,
+"threshold": 0.12090905490868512,
+"reading": "High third of history",
+"good": false,
+"state": "mom_vol_tercile=high"
+}
+]

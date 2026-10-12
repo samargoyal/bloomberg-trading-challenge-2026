@@ -1,0 +1,61 @@
+{
+ "choice": "B with India/Saudi",
+ "contests": {
+  "2023": {
+   "rel": 0.6088428501177847,
+   "abs": 0.6515769487263514,
+   "top3_needed": 0.321,
+   "winner": 0.637,
+   "top3": true,
+   "days": 25
+  },
+  "2024": {
+   "rel": 4.748225165739627,
+   "abs": 4.736045190671545,
+   "top3_needed": 1.011,
+   "winner": 1.677,
+   "top3": true,
+   "days": 25
+  },
+  "2025": {
+   "rel": 0.8178635959387313,
+   "abs": 0.8207036729038286,
+   "top3_needed": 1.188,
+   "winner": 4.104,
+   "top3": false,
+   "days": 25
+  }
+ },
+ "random_test": {
+  "p_random": 0.000999000999000999,
+  "random_mean_daily_active": -0.0029118231411490517,
+  "contest": {
+   "2023": {
+    "random_median": -0.13404624145466648,
+    "random_p_top3": 0.0
+   },
+   "2024": {
+    "random_median": -0.03852116028787045,
+    "random_p_top3": 0.0
+   },
+   "2025": {
+    "random_median": -0.08896133163541015,
+    "random_p_top3": 0.0
+   }
+  }
+ },
+ "deflated_sharpe": {
+  "sr_month": 0.6356848887354797,
+  "sr_annual": 2.202077049787239,
+  "sr0_month": 0.008661179623056714,
+  "dsr": 1.0,
+  "n_trials": 37,
+  "T": 3463
+ },
+ "bootstrap_holdout": {
+  "p": 0.0,
+  "ci_lo": 0.020788820654981895,
+  "ci_hi": 0.028062080092678923
+ },
+ "p_holdout_NW": 1.0744601993321904e-68
+}

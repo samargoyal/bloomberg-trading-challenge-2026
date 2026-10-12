@@ -1,0 +1,200 @@
+[
+{
+"key": "2025-1",
+"year": 2025,
+"rank": 1,
+"team": "Bear Bull",
+"school": "CUHK",
+"location": "Hong Kong",
+"relative_usd": 4103714,
+"absolute_usd": 4070424,
+"relative_pct": 4.103714
+},
+{
+"key": "2025-2",
+"year": 2025,
+"rank": 2,
+"team": "P&L",
+"school": "City University of Hong Kong",
+"location": "Hong Kong",
+"relative_usd": 3686713,
+"absolute_usd": 3662400,
+"relative_pct": 3.686713
+},
+{
+"key": "2025-3",
+"year": 2025,
+"rank": 3,
+"team": "Worm Dragon",
+"school": "HKUST",
+"location": "Hong Kong",
+"relative_usd": 1188012,
+"absolute_usd": 1186698,
+"relative_pct": 1.188012
+},
+{
+"key": "2025-4",
+"year": 2025,
+"rank": 4,
+"team": "Doji",
+"school": "Christ University Bangalore",
+"location": "India",
+"relative_usd": 593635,
+"absolute_usd": 605124,
+"relative_pct": 0.593635
+},
+{
+"key": "2025-5",
+"year": 2025,
+"rank": 5,
+"team": "Alpha Trader",
+"school": "University of Hong Kong",
+"location": "Hong Kong",
+"relative_usd": 502314,
+"absolute_usd": 518063,
+"relative_pct": 0.502314
+},
+{
+"key": "2025-6",
+"year": 2025,
+"rank": 6,
+"team": "Team Alpha",
+"school": "Anglia Ruskin University",
+"location": "United Kingdom",
+"relative_usd": 438846,
+"absolute_usd": 452920,
+"relative_pct": 0.438846
+},
+{
+"key": "2025-7",
+"year": 2025,
+"rank": 7,
+"team": "after-effection",
+"school": "University of Nottingham Ningbo",
+"location": "China",
+"relative_usd": 364938,
+"absolute_usd": 388405,
+"relative_pct": 0.364938
+},
+{
+"key": "2024-1",
+"year": 2024,
+"rank": 1,
+"team": "Tigers Trading",
+"school": "Rochester Institute of Technology",
+"location": "United States",
+"relative_usd": 1676618,
+"absolute_usd": 1711346,
+"relative_pct": 1.676618
+},
+{
+"key": "2024-2",
+"year": 2024,
+"rank": 2,
+"team": "GWNB",
+"school": "University of Waterloo",
+"location": "Canada",
+"relative_usd": 1236390,
+"absolute_usd": 1252809,
+"relative_pct": 1.23639
+},
+{
+"key": "2024-3",
+"year": 2024,
+"rank": 3,
+"team": "HML",
+"school": "University of Nottingham Ningbo",
+"location": "China",
+"relative_usd": 1011145,
+"absolute_usd": 1047052,
+"relative_pct": 1.011145
+},
+{
+"key": "2024-4",
+"year": 2024,
+"rank": 4,
+"team": "Doji",
+"school": "Christ University Bangalore",
+"location": "India",
+"relative_usd": 727768,
+"absolute_usd": 724440,
+"relative_pct": 0.727768
+},
+{
+"key": "2024-5",
+"year": 2024,
+"rank": 5,
+"team": "Bangalore Bulls",
+"school": "Christ University Bangalore",
+"location": "India",
+"relative_usd": 712632,
+"absolute_usd": 716393,
+"relative_pct": 0.712632
+},
+{
+"key": "2024-6",
+"year": 2024,
+"rank": 6,
+"team": "VaultTec",
+"school": "Toronto Metropolitan University",
+"location": "Canada",
+"relative_usd": 699174,
+"absolute_usd": 680184,
+"relative_pct": 0.699174
+},
+{
+"key": "2023-1",
+"year": 2023,
+"rank": 1,
+"team": "Banteng Investment Fund",
+"school": "University of Hong Kong",
+"location": "Hong Kong",
+"relative_usd": 637399,
+"absolute_usd": 676987,
+"relative_pct": 0.637399
+},
+{
+"key": "2023-2",
+"year": 2023,
+"rank": 2,
+"team": "Wizards of Wall Street",
+"school": "City University London (Bayes)",
+"location": "United Kingdom",
+"relative_usd": 361735,
+"absolute_usd": 416568,
+"relative_pct": 0.361735
+},
+{
+"key": "2023-3",
+"year": 2023,
+"rank": 3,
+"team": "Tigers Trading",
+"school": "Rochester Institute of Technology",
+"location": "United States",
+"relative_usd": 320978,
+"absolute_usd": 353333,
+"relative_pct": 0.320978
+},
+{
+"key": "2023-4",
+"year": 2023,
+"rank": 4,
+"team": "UIW Bets 2023",
+"school": "University of the Incarnate Word",
+"location": "United States",
+"relative_usd": 220456,
+"absolute_usd": 228837,
+"relative_pct": 0.220456
+},
+{
+"key": "2023-5",
+"year": 2023,
+"rank": 5,
+"team": "CLWX",
+"school": "University of Hong Kong",
+"location": "Hong Kong",
+"relative_usd": 218991,
+"absolute_usd": 263160,
+"relative_pct": 0.218991
+}
+]

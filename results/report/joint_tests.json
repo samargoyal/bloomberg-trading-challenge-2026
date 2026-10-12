@@ -1,0 +1,113 @@
+[
+{
+"sample": "US all caps 2001-26",
+"test": "Hansen SPA: any of H1-H10 beats the universe (top decile)",
+"value": 0.0058,
+"kind": "p-value"
+},
+{
+"sample": "US all caps 2001-26",
+"test": "Hansen SPA: any of all 36 variants beats the universe",
+"value": 0.0722,
+"kind": "p-value"
+},
+{
+"sample": "US all caps 2001-26",
+"test": "Probability of backtest overfitting (CSCV, 36 variants)",
+"value": 0.5236208236208236,
+"kind": "probability"
+},
+{
+"sample": "US all caps 2001-26",
+"test": "Romano-Wolf StepM: individually superior variants",
+"value": 0,
+"kind": "count",
+"detail": "none"
+},
+{
+"sample": "US all caps 2001-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top decile",
+"value": 0.12604572558956734,
+"kind": "probability"
+},
+{
+"sample": "US all caps 2001-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top 5",
+"value": 0.10984473077175938,
+"kind": "probability"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Hansen SPA: any of H1-H10 beats the universe (top decile)",
+"value": 0.0302,
+"kind": "p-value"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Hansen SPA: any of all 36 variants beats the universe",
+"value": 0.034,
+"kind": "p-value"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Probability of backtest overfitting (CSCV, 36 variants)",
+"value": 0.304972804972805,
+"kind": "probability"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Romano-Wolf StepM: individually superior variants",
+"value": 1,
+"kind": "count",
+"detail": "MOM12_1_K5"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top decile",
+"value": 0.13579163730419475,
+"kind": "probability"
+},
+{
+"sample": "US large caps 2001-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top 5",
+"value": 0.2516627904284007,
+"kind": "probability"
+},
+{
+"sample": "International 2006-26",
+"test": "Hansen SPA: any of H1-H10 beats the universe (top decile)",
+"value": 0.001,
+"kind": "p-value"
+},
+{
+"sample": "International 2006-26",
+"test": "Hansen SPA: any of all 36 variants beats the universe",
+"value": 0.0224,
+"kind": "p-value"
+},
+{
+"sample": "International 2006-26",
+"test": "Probability of backtest overfitting (CSCV, 36 variants)",
+"value": 0.1425019425019425,
+"kind": "probability"
+},
+{
+"sample": "International 2006-26",
+"test": "Romano-Wolf StepM: individually superior variants",
+"value": 1,
+"kind": "count",
+"detail": "COMPOSITE_K5"
+},
+{
+"sample": "International 2006-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top decile",
+"value": 0.39438104017622194,
+"kind": "probability"
+},
+{
+"sample": "International 2006-26",
+"test": "Deflated Sharpe ratio, 12-1 momentum top 5",
+"value": 0.002703259873218899,
+"kind": "probability"
+}
+]
