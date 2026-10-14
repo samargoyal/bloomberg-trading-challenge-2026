@@ -20,3 +20,4 @@ __pycache__/
 results/*.err
 results/intraday_5m/
 results/live_slots_*.json
+results/intraday_live/

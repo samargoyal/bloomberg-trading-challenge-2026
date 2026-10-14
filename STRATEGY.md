@@ -36,9 +36,19 @@ The original backtest decided using each stock's **closing** state ("still locke
 |---|---|---|
 | Original backtest | You know which locks hold to the close | +2.0% |
 | Worst case (daily data, 2013–2026) | You buy **every** stock that touched its limit, even locks that broke hours before you look | +0.8% (contests +2% / +81% / +16%) |
-| **Measured with 5-minute bars** (China, 8 Sep – 13 Oct 2026, 105 events) | You buy stocks **locked at 14:15 Beijing time** on live prices | **+1.1%**, vs **+0.9%** for "locked at the close" in the same weeks |
+| **Measured with 5-minute bars** | You buy stocks **locked at decision time** on live prices | See the table below |
 
-**Result:** of stocks locked at 14:15, only **1.9% broke before the close**. With live prices, the original assumption holds closely. The worst case only happens if you buy locks you can't see have already broken. Buying at 14:45–14:55 Beijing time (12:15–12:25 IST), even closer to the close, should be better still. Taiwan and Korea have no free intraday history, so they weren't measured.
+| Market (5-minute data) | Period | Locked at decision time | Broke before the close | After costs, live | After costs, "locked at close" |
+|---|---|---|---|---|---|
+| China (Sina; decision 14:15 Beijing) | 8 Sep – 13 Oct 2026 | 105 | **1.9%** | **+1.13%** | +0.93% |
+| Taiwan (Yahoo; decision 13:15 Taipei) | 20 Jul – 13 Oct 2026 | 736 | **1.5%** | **+1.31%** | +1.52% |
+| Korea (Yahoo; 15:00 Seoul, earlier than the real decision) | 15 Jul – 13 Oct 2026 | 30 | **0%** | **+1.43%** | +1.72% |
+
+**Result:**
+- **Breaks after you decide are rare:** only 1–2% of locks.
+- **The real cost is stocks that lock in the final minutes,** which you can't act on (about 1 in 5 in Taiwan). That makes live trades about **0.2–0.3 points** worse than the backtest. Realistic live expectation: about **+2.0% per trade** instead of +2.3%.
+- **The worst case only happens if you buy locks you can't see have already broken,** which live prices prevent.
+- **Ongoing measurement:** `research/record_intraday.py` saves live snapshots in each market's last hour, to keep measuring during the contest.
 
 ### What changed in the live plan
 | Change | Why |
@@ -341,7 +351,7 @@ Shortly before the China close (about 12:15 IST), buy **$10,000** of one WLS A-s
 3. **Bad stretches happen.** Drawdowns of 15–17% occurred in 2018, 2022 and 2025. A five-week window has lost up to 11% vs the index.
 4. **Data:** prices come from Yahoo Finance, not Bloomberg. Delisted stocks are missing. About 70 WLS stocks couldn't be matched.
 5. **Execution:** orders must go in during the final minutes before each close. Use the screener's live prices, not the Terminal's (20 minutes late). About 2% of locks still holding 15 minutes before the close broke anyway (China, 5-minute data).
-6. **Taiwan and Korea timing is unmeasured:** the timing check used China data. There's no free intraday history for Taiwan or Korea.
+6. **Timing check samples are recent and short:** 5–13 weeks per market (Korea only 30 events). Keep recording with `record_intraday.py` during the contest.
 7. **Live data sources are free public feeds** (Sina, TWSE/TPEx, Naver). They can slow down or block heavy use; the screener retries, and the Terminal export is the fallback.
 8. **Fairness:** the strategy breaks no written rule, but it relies on how the simulator fills orders. The team should be comfortable explaining it if asked.
 9. **No guarantee:** past contests are not this contest. 2023-style quiet markets give much smaller results than 2024-style hot ones.
@@ -357,7 +367,8 @@ Shortly before the China close (about 12:15 IST), buy **$10,000** of one WLS A-s
 | `research/update_data.py`, `research/update_asia.py` | Morning price refresh (Yahoo, then official Asian sources) |
 | `research/lookahead_audit.py` | Look-ahead audit and honest re-run |
 | `research/honest_engine.py` | Worst-case timing backtest and lock-hold model |
-| `research/intraday_lock_check.py` | Timing check with 5-minute bars |
+| `research/intraday_lock_check.py`, `research/intraday_lock_check_tw_kr.py` | Timing check with 5-minute bars (China; Taiwan and Korea) |
+| `research/record_intraday.py` | Records live snapshots in each market's last hour |
 | `results/live_plan_*.csv` | Backtest of the live plan: summary, yearly, every trade |
 | `research/train_final.py` | Retrains the live model on all history |
 | `results/final_model.joblib`, `results/final_threshold.json` | Live model and cutoff |
