@@ -83,6 +83,9 @@ def limit_size(m: str, sym: str, d: pd.Timestamp) -> float:
     return 0.0
 
 
+LOCAL_CLOSE: pd.DataFrame | None = None   # set by live_screen to inject today's live local prices
+
+
 def build_dataset(p) -> tuple[pd.DataFrame, pd.Series]:
     wls = load_wls()
     exch = dict(zip(wls.yahoo, wls.exch))
@@ -103,9 +106,13 @@ def build_dataset(p) -> tuple[pd.DataFrame, pd.Series]:
 
     # local-currency returns for limit detection (China, Taiwan, Korea)
     lim_cols = [j for j in range(N) if mk[j] in ("CN10", "CN20", "TW", "KR")]
-    ic = pd.read_parquet(DATA / "intl_close.parquet")
-    alt_c = pd.read_parquet(DATA / "intl_alt_close.parquet") if (DATA / "intl_alt_close.parquet").exists() else pd.DataFrame()
-    loc = pd.concat([ic, alt_c.loc[:, [c for c in alt_c.columns if c not in ic.columns]]], axis=1)
+    if LOCAL_CLOSE is not None:                     # live use: local closes incl. today's live price
+        ic = LOCAL_CLOSE
+        loc = ic
+    else:
+        ic = pd.read_parquet(DATA / "intl_close.parquet")
+        alt_c = pd.read_parquet(DATA / "intl_alt_close.parquet") if (DATA / "intl_alt_close.parquet").exists() else pd.DataFrame()
+        loc = pd.concat([ic, alt_c.loc[:, [c for c in alt_c.columns if c not in ic.columns]]], axis=1)
     cols = [tick[j] for j in lim_cols]
     loc = loc.reindex(columns=cols)
     loc = loc.reindex(loc.index.union(dates)).ffill(limit=3).reindex(dates)

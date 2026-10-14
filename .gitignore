@@ -18,3 +18,5 @@ __pycache__/
 *.pyc
 .venv/
 results/*.err
+results/intraday_5m/
+results/live_slots_*.json

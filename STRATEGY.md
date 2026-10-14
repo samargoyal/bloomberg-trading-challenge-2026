@@ -7,20 +7,68 @@ Strategy and backtest for the 2026 Bloomberg Global Trading Challenge (trading 1
 ## Summary
 
 - **The idea:** every afternoon, buy up to 5 stocks that are **locked at their daily price limit** in Asian markets, and sell them at the **next morning's open**. Stocks stuck at limit-up have more buyers than the limit allows, and that demand spills into the next opening price.
-- **The picker:** a machine-learning model, trained on 437,798 past jumps, scores every stock that rose 5% or more today and predicts its gain by tomorrow's open. We buy only stocks above a cutoff.
-- **The backtest:** walk-forward from 2013 to October 2026 (each year's model trained only on earlier years), with 0.3% cost per buy and per sell:
+- **The picker:** a machine-learning model, trained on 437,798 past jumps, scores every stock that rose 5% or more today and predicts its gain by tomorrow's open. We buy only stocks above a cutoff **that are locked at the limit right now**, checked on live exchange prices.
+- **Markets traded live:** Taiwan, Korea and China, the three with free real-time data.
+- **The backtest of exactly this plan:** walk-forward from 2013 to October 2026 (each year's model trained only on earlier years), 0.3% cost per buy and per sell, no look-ahead (see section 0):
 
 | | Result |
 |---|---|
-| Trade win rate | **67%** (73% in 2023–2026) |
-| Average trade after costs | **+2.0%** overnight |
-| Typical five-week result vs the index | **+36%** (+57% in 2023–2026) |
-| Five-week windows that beat the index | **95%** (100% in 2023–2026) |
-| Maximum drawdown | **−17.2%** (2018) |
-| Contest 2023 / 2024 / 2025 | **+40% / +315% / +61%** vs index: about **2nd / 1st / 4th** |
-| Statistical significance | p < 10⁻⁶⁵ on data never used to build it; beats random picks from the same stocks (p = 0.001) |
+| Trades | 10,186 |
+| Trade win rate | **70.6%** |
+| Average trade after costs | **+2.3%** overnight |
+| Profit factor | 5.3 |
+| Typical five-week result vs the index | **+34%** |
+| Five-week windows that beat the index | **96%** |
+| Maximum drawdown | **−19.7%** (2022) |
+| Contest 2023 / 2024 / 2025 | **+28% / +283% / +63%** vs index: about **5th / 1st / 4th** |
+| Statistical significance | p < 10⁻⁶⁵ on 2023–2026 data never used to build it; beats random picks from the same stocks (p = 0.001) |
 
 - **Why it works only in the challenge:** in a real market, a buy order on a stock locked at limit-up usually doesn't fill. Bloomberg confirmed that TMSG fills at **"the next tick after submission"**, so the simulator fills it. Confirm this with a **$10,000 test trade** before going full size.
+
+---
+
+## 0. Live plan and timing check (updated 14 October 2026)
+
+### The timing problem
+The original backtest decided using each stock's **closing** state ("still locked at the close"). Live, you decide shortly **before** the close. A lock that breaks in between would be bought at the top price. That's a timing look-ahead, so it was measured three ways:
+
+| Check | What it assumes | Average trade after costs |
+|---|---|---|
+| Original backtest | You know which locks hold to the close | +2.0% |
+| Worst case (daily data, 2013–2026) | You buy **every** stock that touched its limit, even locks that broke hours before you look | +0.8% (contests +2% / +81% / +16%) |
+| **Measured with 5-minute bars** (China, 8 Sep – 13 Oct 2026, 105 events) | You buy stocks **locked at 14:15 Beijing time** on live prices | **+1.1%**, vs **+0.9%** for "locked at the close" in the same weeks |
+
+**Result:** of stocks locked at 14:15, only **1.9% broke before the close**. With live prices, the original assumption holds closely. The worst case only happens if you buy locks you can't see have already broken. Buying at 14:45–14:55 Beijing time (12:15–12:25 IST), even closer to the close, should be better still. Taiwan and Korea have no free intraday history, so they weren't measured.
+
+### What changed in the live plan
+| Change | Why |
+|---|---|
+| **Only stocks locked at the limit right now** | Matches the timing check; the backtest of this rule is in the summary |
+| **Taiwan, Korea, China only** | These have free real-time feeds. Saudi and European picks also blocked next-day cash |
+| **Live prices from the exchanges** (Sina for China, TWSE/TPEx for Taiwan, Naver for Korea) | The Terminal is 20 minutes late, and Yahoo lagged up to 3 days for Asia |
+| **Daily gap-filler** (`update_asia.py`) | Fills yesterday's bars from official sources when Yahoo is behind |
+| **Queue size shown** | The value waiting to buy at the limit. A big queue rarely breaks in the last minutes |
+
+### Live plan backtest by year
+
+| Year | Trades | Win rate | Average trade | Max drawdown |
+|---|---|---|---|---|
+| 2013 | 324 | 59% | +1.1% | −9.5% |
+| 2014 | 717 | 69% | +1.6% | −3.8% |
+| 2015 | 979 | 70% | +2.5% | −10.2% |
+| 2016 | 294 | 72% | +2.1% | −4.4% |
+| 2017 | 593 | 66% | +1.5% | −3.2% |
+| 2018 | 670 | 66% | +1.7% | −14.4% |
+| 2019 | 766 | 70% | +2.1% | −8.2% |
+| 2020 | 914 | 70% | +2.7% | −9.8% |
+| 2021 | 971 | 78% | +3.1% | −4.6% |
+| 2022 | 596 | 65% | +2.0% | −19.7% |
+| 2023 | 784 | 72% | +1.9% | −5.1% |
+| 2024 | 930 | 74% | +2.7% | −7.7% |
+| 2025 | 914 | 71% | +2.4% | −11.0% |
+| 2026 (to Oct) | 734 | 75% | +3.3% | −8.8% |
+
+Sections 1–6 describe how the engine was built and the original all-market results.
 
 ---
 
@@ -250,19 +298,20 @@ Each round was chosen on 2013–2022 results only, then checked on 2023–2026.
 
 | When | Action |
 |---|---|
-| ~06:00 | `python research/update_data.py` refreshes all prices (~15 minutes) |
-| ~10:30 | `python research/live_screen.py TW --value <current portfolio value>` (Taiwan) |
-| ~11:30 | `python research/live_screen.py KR JP --value ...` (Korea, Japan) |
-| **~12:00** | `python research/live_screen.py CN --value ...` (**China, most picks**) |
-| ~13:00 | `python research/live_screen.py HK --value ...` (Hong Kong) |
-| ~15:00 | `python research/live_screen.py IN --value ...` (India) |
-| ~17:00 (Sun–Thu) | `python research/live_screen.py SA --value ...` (Saudi Arabia) |
-| ~20:30 (21:30 from 26 Oct) | `python research/live_screen.py EU --value ...` (Europe) |
-| After each market's close | Enter **sell orders** for that market's positions so they fill at the next open |
+| ~06:00 | `python research/update_data.py`, then `python research/update_asia.py` (refresh prices; the second fills Taiwan, Korea and China gaps from official sources) |
+| **~10:45** | `python research/live_screen.py TW --live --value <current portfolio value>`: **Taiwan**, submit by **10:55** (closing auction starts then) |
+| **~11:40** | `python research/live_screen.py KR --live --value ...`: **Korea**, submit by **11:50** |
+| **~12:15** | `python research/live_screen.py CN --live --value ...`: **China** (most picks), submit by **12:25** |
+| After each market's close | Enter **sell orders** for that market's positions, so they fill at the next opening price |
 
-- **Buy right away:** enter each listed stock in **TMSG** with the **exact WLS ticker** printed (for example `300413 C2 Equity`). On the Terminal, check it's still locked at its limit.
-- **Slots are tracked:** the screen remembers today's used slots (`results/live_state_<date>.json`).
-- **If Yahoo is unavailable:** export today's WLS movers from **EQS** (columns Ticker, Open, High, Low, Last Price, Volume) and run with `--file export.xlsx`.
+- **What the screener does:**
+  - pulls **live** prices from the exchanges (not the delayed Terminal);
+  - scores today's jumpers with the Jump Engine;
+  - lists only stocks **locked at their limit right now** that clear the cutoff, with the **queue** waiting to buy at the limit (in $M).
+- **Buy right away:** enter each listed stock in **TMSG** with the **exact WLS ticker** printed, for 20% of portfolio value.
+- **Slots are tracked:** at most 5 buys per day across the three markets (`results/live_slots_<date>.json`). Use `--dry` to look without using slots.
+- **Second opinion (optional):** `python research/live_locks.py CN` shows every locked stock with the lock-hold model and queue sizes, and saves a snapshot to `results/live_snapshots/` for later checks.
+- **If the live feeds fail:** export today's WLS movers from **EQS** (columns Ticker, Open, High, Low, Last Price, Volume) and run with `--file export.xlsx`.
 - **Market hours:** see [EXCHANGE_HOURS_IST.md](EXCHANGE_HOURS_IST.md).
 
 ### First trade: the $10,000 test
@@ -291,9 +340,11 @@ Shortly before the China close (about 12:15 IST), buy **$10,000** of one WLS A-s
 2. **The numbers are far better than any real-market strategy.** A Sharpe of 10 is a sign of the simulator effect, not genius. Expect worse live results than the backtest.
 3. **Bad stretches happen.** Drawdowns of 15–17% occurred in 2018, 2022 and 2025. A five-week window has lost up to 11% vs the index.
 4. **Data:** prices come from Yahoo Finance, not Bloomberg. Delisted stocks are missing. About 70 WLS stocks couldn't be matched.
-5. **Execution:** orders must go in during the final minutes before each close. The Terminal shows prices 20 minutes late, so check the stock is still locked.
-6. **Fairness:** the strategy breaks no written rule, but it relies on how the simulator fills orders. The team should be comfortable explaining it if asked.
-7. **No guarantee:** past contests are not this contest. 2023-style quiet markets give much smaller results than 2024-style hot ones.
+5. **Execution:** orders must go in during the final minutes before each close. Use the screener's live prices, not the Terminal's (20 minutes late). About 2% of locks still holding 15 minutes before the close broke anyway (China, 5-minute data).
+6. **Taiwan and Korea timing is unmeasured:** the timing check used China data. There's no free intraday history for Taiwan or Korea.
+7. **Live data sources are free public feeds** (Sina, TWSE/TPEx, Naver). They can slow down or block heavy use; the screener retries, and the Terminal export is the fallback.
+8. **Fairness:** the strategy breaks no written rule, but it relies on how the simulator fills orders. The team should be comfortable explaining it if asked.
+9. **No guarantee:** past contests are not this contest. 2023-style quiet markets give much smaller results than 2024-style hot ones.
 
 ---
 
@@ -301,8 +352,13 @@ Shortly before the China close (about 12:15 IST), buy **$10,000** of one WLS A-s
 
 | File | Purpose |
 |---|---|
-| `research/live_screen.py` | Daily screener: which stocks to buy now |
-| `research/update_data.py` | Morning price refresh |
+| `research/live_screen.py` | Daily screener: which stocks to buy now (`--live` for real-time prices) |
+| `research/live_locks.py` | Live lock monitor: every locked stock, queue sizes, lock-hold model, snapshots |
+| `research/update_data.py`, `research/update_asia.py` | Morning price refresh (Yahoo, then official Asian sources) |
+| `research/lookahead_audit.py` | Look-ahead audit and honest re-run |
+| `research/honest_engine.py` | Worst-case timing backtest and lock-hold model |
+| `research/intraday_lock_check.py` | Timing check with 5-minute bars |
+| `results/live_plan_*.csv` | Backtest of the live plan: summary, yearly, every trade |
 | `research/train_final.py` | Retrains the live model on all history |
 | `results/final_model.joblib`, `results/final_threshold.json` | Live model and cutoff |
 | `research/run_jump_engine*.py` | Engine development, v1–v7 |

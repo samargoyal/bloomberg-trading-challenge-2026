@@ -104,6 +104,8 @@ def main():
     ap.add_argument("--date", default=str(date.today()))
     ap.add_argument("--file", help="Terminal export (xlsx/csv) with Ticker, Open, High, Low, Last Price, Volume")
     ap.add_argument("--offline", action="store_true", help="use stored data only (testing a past date)")
+    ap.add_argument("--live", action="store_true", help="real-time prices from the exchange feeds (TW, KR, CN); buy locked stocks only")
+    ap.add_argument("--dry", action="store_true", help="show picks without using today's slots")
     a = ap.parse_args()
     today = pd.Timestamp(a.date)
     want = sum((CODES.get(m, [m]) for m in a.markets), [])
@@ -112,7 +114,25 @@ def main():
     if any(m in AFTER_CN for m in want):
         need += list(T.index[T.market.isin(["CN10", "CN20"])])
     need = sorted(set(need))
-    if a.offline:
+    quotes = pd.DataFrame()
+    if a.live:
+        import live_locks as LL
+        bars = {k: {} for k in ("close", "volume", "open", "high", "low")}
+        for m in a.markets:
+            if m not in ("TW", "KR", "CN"):
+                print(f"--live supports TW, KR, CN only; skipping {m}")
+                continue
+            U = LL.universe(m)
+            print(f"fetching live quotes for {len(U)} {m} stocks ...", flush=True)
+            Q = {"CN": LL.quotes_cn, "TW": LL.quotes_tw, "KR": LL.quotes_kr}[m](list(U.feed))
+            Q = U[["yahoo", "feed", "board"]].merge(Q, on="feed")
+            quotes = pd.concat([quotes, Q], ignore_index=True)
+        for _, q in quotes.iterrows():
+            if q.price == q.price and q.price > 0:
+                bars["close"][q.yahoo], bars["open"][q.yahoo] = q.price, q.open
+                bars["high"][q.yahoo], bars["low"][q.yahoo] = q.high, q.low
+                bars["volume"][q.yahoo] = q.volume
+    elif a.offline:
         bars = {k: {} for k in ("close", "volume", "open", "high", "low")}
     elif a.file:
         bars = terminal_bars(a.file, T)
@@ -122,6 +142,19 @@ def main():
     print(f"today's bars supplied for {len(bars['close'])} stocks", flush=True)
 
     F = load_frames()
+    if len(quotes):                                  # history may lag a day: use the live previous close
+        prev_rows = F["close"].index[F["close"].index < today]
+        if len(prev_rows):
+            prevd = prev_rows[-1]
+            fixed = 0
+            for _, q in quotes.iterrows():
+                if q.yahoo in F["close"].columns and q.prev_close == q.prev_close and q.prev_close > 0:
+                    old_c = F["close"].at[prevd, q.yahoo]
+                    if not (old_c == old_c) or abs(old_c / q.prev_close - 1) > 0.002:
+                        F["close"].at[prevd, q.yahoo] = q.prev_close
+                        fixed += 1
+            if fixed:
+                print(f"filled yesterday's close from the live feed for {fixed} stocks", flush=True)
     for k in F:
         F[k] = F[k].reindex(F[k].index.union([today]))
         s = pd.Series(bars[k])
@@ -145,6 +178,7 @@ def main():
     p = Panel(C, F["volume"][cols].reindex(cal), market, fx=fx, ccy=cc)
     p.is_us = (cc.reindex(p.tickers) == "USD").values
 
+    rje.LOCAL_CLOSE = F["close"]                     # limit detection on the same (live) local prices
     D, _ = rje.build_dataset(p)
     D = D[(D.date == today) & D.market.isin(want)].reset_index(drop=True)
     if D.empty:
@@ -155,16 +189,29 @@ def main():
     bundle = joblib.load(RESULTS / "final_model.joblib")
     D["score"] = bundle["model"].predict(D[bundle["features"]].values)
     cfg = json.load(open(RESULTS / "final_threshold.json"))
-    state_f = RESULTS / f"live_state_{today.date()}.json"
+    state_f = RESULTS / f"live_slots_{today.date()}.json"
     state = json.load(open(state_f)) if state_f.exists() else {"bought": []}
-    free = cfg["slots"] - len(state["bought"])
+    held = [b["bbg"] if isinstance(b, dict) else b for b in state["bought"]]
+    free = cfg["slots"] - len(held)
     D = D.join(T[["bbg", "name"]], on="ticker").sort_values("score", ascending=False)
     D["buy"] = False
-    picks = D[(D.score >= cfg["threshold"]) & ~D.bbg.isin(state["bought"])].head(max(free, 0))
+    ok = (D.score >= cfg["threshold"]) & ~D.bbg.isin(held)
+    if a.live:                                       # backtested live rule: locked at the limit right now
+        ok &= D.at_limit == 1
+        q = quotes.set_index("yahoo")
+        fxl = pd.read_parquet(DATA / "fx.parquet").ffill().iloc[-1]
+        cur = {"TW": "TWD", "KR": "KRW", "CN10": "CNY", "CN20": "CNY"}
+        D["queue_$M"] = [
+            (q.at[t, "bid1_size"] * q.at[t, "bid1"] / fxl[cur[m]] / 1e6) if t in q.index and m in cur and q.at[t, "bid1"] >= q.at[t, "price"] - 1e-9 else np.nan
+            for t, m in zip(D.ticker, D.market)]
+    picks = D[ok].head(max(free, 0))
     D.loc[picks.index, "buy"] = True
     size = cfg["weight"] * a.value
     pd.set_option("display.width", 220)
-    show = D[["bbg", "name", "market", "r0", "at_limit", "oneword", "score", "buy"]].head(25).copy()
+    cols_show = ["bbg", "name", "market", "r0", "at_limit", "oneword", "score", "buy"] + (["queue_$M"] if a.live else [])
+    show = D[cols_show].head(25).copy()
+    if a.live:
+        show["queue_$M"] = show["queue_$M"].round(1)
     show["r0"] = (100 * show.r0).round(1)
     show["score"] = (100 * show.score).round(2)
     print(f"\n{today.date()}  markets {a.markets}  threshold {100 * cfg['threshold']:.2f}%  free slots {free}")
@@ -173,8 +220,10 @@ def main():
         print(f"\nBUY NOW (each ${size:,.0f}, ticker exactly as in WLS), then SELL at the next open:")
         for _, r in picks.iterrows():
             print(f"   {r.bbg:22s} {str(r['name'])[:32]:32s} expected next-open gain {100 * r.score:+.1f}%")
-        state["bought"] += list(picks.bbg)
-        json.dump(state, open(state_f, "w"), indent=1)
+        if not a.dry:
+            state["bought"] += [{"bbg": b, "market": "/".join(a.markets)} for b in picks.bbg]
+            json.dump(state, open(state_f, "w"), indent=1)
+        print("After this market closes, enter SELL orders for these: they fill at the next opening price.")
     else:
         print("\nNo buy: nothing clears the threshold (or no free slots).")
 
