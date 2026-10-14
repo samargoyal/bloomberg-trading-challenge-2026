@@ -97,6 +97,35 @@ def terminal_bars(path: str, T: pd.DataFrame) -> dict:
     return out
 
 
+def print_fillers(a, spent: float, size: float) -> None:
+    """Invest leftover cash in the largest Hong Kong WLS stocks (open until ~13:30 IST, sold at the
+    next Hong Kong open), so the portfolio is fully invested, e.g. for the 16 Oct deadline."""
+    if a.cash is None:
+        print("\n--fill needs --cash <uninvested cash in TMSG now>")
+        return
+    left = a.cash - spent
+    print(f"\nCash now ${a.cash:,.0f}; after the buys above ${left:,.0f}.")
+    if left < 0.01 * a.value:
+        print("Nothing to fill: the portfolio is (almost) fully invested.")
+        return
+    wls = load_wls()
+    hk = wls[wls.exch == "HK"].sort_values("weight", ascending=False).head(8)
+    orders = []
+    for bbg, name in zip(hk.bbg, hk.name):
+        if left < 0.01 * a.value:
+            break
+        amt = min(size, left - 2000)
+        if amt <= 0:
+            break
+        orders.append((bbg, name, amt))
+        left -= amt
+    print("FILLER ORDERS: buy in TMSG before 13:20 IST (Hong Kong closes ~13:30 IST); "
+          "sell them at the next Hong Kong open like every other position:")
+    for bbg, name, amt in orders:
+        print(f"   {bbg:18s} {str(name)[:30]:30s} ${amt:,.0f}")
+    print(f"Cash left after fillers: about ${left:,.0f} (TMSG buys whole shares and needs cash >= 0).")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("markets", nargs="+", help="TW KR JP CN HK IN SA EU OTHER IN_OTHER_ASIA")
@@ -106,6 +135,9 @@ def main():
     ap.add_argument("--offline", action="store_true", help="use stored data only (testing a past date)")
     ap.add_argument("--live", action="store_true", help="real-time prices from the exchange feeds (TW, KR, CN); buy locked stocks only")
     ap.add_argument("--dry", action="store_true", help="show picks without using today's slots")
+    ap.add_argument("--fill", action="store_true",
+                    help="after the picks, print Hong Kong mega-cap orders that invest the remaining cash (needs --cash)")
+    ap.add_argument("--cash", type=float, help="uninvested cash in TMSG right now, USD (for --fill)")
     a = ap.parse_args()
     today = pd.Timestamp(a.date)
     want = sum((CODES.get(m, [m]) for m in a.markets), [])
@@ -226,6 +258,8 @@ def main():
         print("After this market closes, enter SELL orders for these: they fill at the next opening price.")
     else:
         print("\nNo buy: nothing clears the threshold (or no free slots).")
+    if a.fill:
+        print_fillers(a, len(picks) * size, size)
 
 
 if __name__ == "__main__":
