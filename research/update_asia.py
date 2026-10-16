@@ -15,7 +15,8 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from datetime import date, timedelta
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, datetime, timedelta
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,32 @@ from data import DATA, load_wls
 
 UA = {"User-Agent": "Mozilla/5.0"}
 FIELDS = ("close", "open", "high", "low", "volume")
+DEADLINE = [0.0]        # wall-clock time after which per-stock downloads stop
+
+
+def log(msg: str) -> None:
+    print(f"{datetime.now():%H:%M:%S}  {msg}", flush=True)
+
+
+def parallel(fn, items: dict, label: str, workers: int = 8) -> list[dict]:
+    """Run fn(yahoo, code) for many stocks at once, stopping at the time limit."""
+    rows, done = [], 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(fn, y, c) for y, c in items.items()]
+        for f in as_completed(futs):
+            done += 1
+            try:
+                rows += f.result()
+            except Exception:
+                pass
+            if done % 100 == 0:
+                log(f"{label}: {done}/{len(items)}")
+            if time.time() > DEADLINE[0]:
+                log(f"{label}: time limit reached after {done}/{len(items)} stocks; keeping what was downloaded")
+                for g in futs:
+                    g.cancel()
+                break
+    return rows
 
 
 def num(x) -> float:
@@ -34,15 +61,15 @@ def num(x) -> float:
         return np.nan
 
 
-def get(url: str, headers: dict = UA, tries: int = 4) -> requests.Response | None:
+def get(url: str, headers: dict = UA, tries: int = 2, timeout: int = 12) -> requests.Response | None:
     for k in range(tries):
         try:
-            r = requests.get(url, headers=headers, timeout=30)
+            r = requests.get(url, headers=headers, timeout=timeout)
             if r.status_code == 200:
                 return r
         except requests.RequestException:
             pass
-        time.sleep(2 + 2 * k)
+        time.sleep(1 + k)
     return None
 
 
@@ -81,46 +108,43 @@ def taiwan(days: list[date]) -> list[dict]:
 
 # ------------------------------------------------------------------ Korea
 def korea(codes: dict[str, str], days: list[date]) -> list[dict]:
-    rows = []
     a, b = days[0], days[-1]
-    for i, (yahoo, code) in enumerate(codes.items()):
+
+    def one(yahoo: str, code: str) -> list[dict]:
         r = get(f"https://api.stock.naver.com/chart/domestic/item/{code}/day?startDateTime={a:%Y%m%d}0000&endDateTime={b:%Y%m%d}2359")
         if r is None:
-            continue
+            return []
         try:
-            for x in r.json():
-                rows.append({"yahoo": yahoo, "date": pd.Timestamp(x["localDate"]).date(), "close": x["closePrice"],
-                             "open": x["openPrice"], "high": x["highPrice"], "low": x["lowPrice"],
-                             "volume": x["accumulatedTradingVolume"]})
+            return [{"yahoo": yahoo, "date": pd.Timestamp(x["localDate"]).date(), "close": x["closePrice"],
+                     "open": x["openPrice"], "high": x["highPrice"], "low": x["lowPrice"],
+                     "volume": x["accumulatedTradingVolume"]} for x in r.json()]
         except (ValueError, KeyError, TypeError):
-            continue
-        time.sleep(0.15)
-        if (i + 1) % 100 == 0:
-            print(f"  Korea: {i + 1}/{len(codes)}", flush=True)
-    print(f"  Korea: {len(rows):,} stock-days", flush=True)
+            return []
+
+    rows = parallel(one, codes, "Korea")
+    log(f"Korea: {len(rows):,} stock-days")
     return rows
 
 
 # ------------------------------------------------------------------ China
 def china(codes: dict[str, str], days: list[date]) -> list[dict]:
-    rows = []
     n = len(days) + 3
-    for i, (yahoo, code) in enumerate(codes.items()):
+
+    def one(yahoo: str, code: str) -> list[dict]:
         r = get("https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_x=/CN_MarketDataService.getKLineData"
                 f"?symbol={code}&scale=240&ma=no&datalen={n}")
         if r is None:
-            continue
+            return []
         t = r.text
         try:
-            for x in json.loads(t[t.index("(") + 1:t.rindex(")")]):
-                rows.append({"yahoo": yahoo, "date": pd.Timestamp(x["day"]).date(), "close": num(x["close"]),
-                             "open": num(x["open"]), "high": num(x["high"]), "low": num(x["low"]), "volume": num(x["volume"])})
+            return [{"yahoo": yahoo, "date": pd.Timestamp(x["day"]).date(), "close": num(x["close"]),
+                     "open": num(x["open"]), "high": num(x["high"]), "low": num(x["low"]), "volume": num(x["volume"])}
+                    for x in json.loads(t[t.index("(") + 1:t.rindex(")")])]
         except (ValueError, KeyError):
-            continue
-        time.sleep(0.2)
-        if (i + 1) % 200 == 0:
-            print(f"  China: {i + 1}/{len(codes)}", flush=True)
-    print(f"  China: {len(rows):,} stock-days", flush=True)
+            return []
+
+    rows = parallel(one, codes, "China", workers=6)
+    log(f"China: {len(rows):,} stock-days")
     return rows
 
 
@@ -140,31 +164,51 @@ def merge(rows: list[dict]) -> None:
     print(f"merged {len(R):,} stock-days into the data files", flush=True)
 
 
+def needs(old: pd.DataFrame, cols: list[str], days: list[date]) -> list[str]:
+    """Stocks missing at least one recent weekday on which most of their market traded."""
+    full = old.reindex(columns=cols).loc[pd.Timestamp(days[0]):]
+    if full.empty:
+        return cols
+    traded = full.notna().mean(1)
+    open_days = traded.index[traded > 0.5]
+    latest = pd.Timestamp(days[-1])
+    return [c for c in cols if full.loc[open_days, c].isna().any() or full[c].last_valid_index() is None
+            or full[c].last_valid_index() < min(latest, open_days.max() if len(open_days) else latest)]
+
+
+def report() -> None:
+    c = pd.read_parquet(DATA / "intl_close.parquet")
+    w = load_wls()
+    for lab, ex in (("Taiwan", ("TT",)), ("Korea", ("KP", "KQ")), ("China", ("C1", "C2"))):
+        cols = [y for y, e in zip(w.yahoo, w.exch) if e in ex and isinstance(y, str) and y in c]
+        last = c[cols].apply(lambda s: s.last_valid_index())
+        top = last.mode().iloc[0]
+        log(f"{lab}: latest day {top.date()} for {(last == top).mean():.0%} of {len(cols)} stocks")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=8)
+    ap.add_argument("--max-minutes", type=float, default=15, help="hard time limit for the whole run")
     a = ap.parse_args()
+    DEADLINE[0] = time.time() + 60 * a.max_minutes
     days = weekdays(a.days)
     w = load_wls()
+    log("Taiwan: exchange daily reports")
+    merge(taiwan(days))
     old = pd.read_parquet(DATA / "intl_close.parquet")
-    recent = old.loc[pd.Timestamp(days[0]):]
-    tw_rows = taiwan(days)
-    merge(tw_rows)
-    kr = {y: s for y, s, e in zip(w.yahoo, w.sym, w.exch) if e in ("KP", "KQ") and isinstance(y, str)}
-    merge(korea(kr, days))
-    # China: only stocks missing at least one recent weekday that most of the market traded
+    kr_all = {y: s for y, s, e in zip(w.yahoo, w.sym, w.exch) if e in ("KP", "KQ") and isinstance(y, str)}
+    kr = {y: kr_all[y] for y in needs(old, [y for y in kr_all if y in old.columns], days)}
+    log(f"Korea: {len(kr)} of {len(kr_all)} stocks need recent days")
+    if kr and time.time() < DEADLINE[0]:
+        merge(korea(kr, days))
+    old = pd.read_parquet(DATA / "intl_close.parquet")
     cn_all = {y: ("sh" if e == "C1" else "sz") + s for y, s, e in zip(w.yahoo, w.sym, w.exch) if e in ("C1", "C2") and isinstance(y, str)}
-    cn_cols = [y for y in cn_all if y in old.columns]
-    full = old[cn_cols].loc[pd.Timestamp(days[0]):]
-    traded = full.notna().mean(1)
-    open_days = traded.index[traded > 0.5]
-    need = {y: cn_all[y] for y in cn_cols if full.loc[open_days, y].isna().any() or full.index.max() < pd.Timestamp(days[-1])}
-    print(f"  China: {len(need)} of {len(cn_cols)} stocks need recent days", flush=True)
-    merge(china(need, days))
-    c = pd.read_parquet(DATA / "intl_close.parquet")
-    for t in ("2330.TW", "005930.KS", "600519.SS"):
-        if t in c:
-            print(f"  {t}: last date {c[t].dropna().index.max().date()}")
+    cn = {y: cn_all[y] for y in needs(old, [y for y in cn_all if y in old.columns], days)}
+    log(f"China: {len(cn)} of {len(cn_all)} stocks need recent days")
+    if cn and time.time() < DEADLINE[0]:
+        merge(china(cn, days))
+    report()
 
 
 if __name__ == "__main__":

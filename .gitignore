@@ -21,3 +21,6 @@ results/*.err
 results/intraday_5m/
 results/live_slots_*.json
 results/intraday_live/
+results/final_model_*.joblib
+results/final_threshold_*.json
+results/my_trades_example.csv

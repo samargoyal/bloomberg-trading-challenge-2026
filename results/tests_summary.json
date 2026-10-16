@@ -1,0 +1,33 @@
+{
+ "last_20_days": {
+  "vs_index_%": 22.045359348810535,
+  "trades": 39,
+  "trade_win_%": 64.1025641025641,
+  "avg_trade_%": 2.662430110047463,
+  "from": "2026-09-10"
+ },
+ "last_60_days": {
+  "vs_index_%": 181.6028619582031,
+  "trades": 156,
+  "trade_win_%": 73.71794871794873,
+  "avg_trade_%": 3.307956832049688,
+  "from": "2026-07-15"
+ },
+ "last_120_days": {
+  "vs_index_%": 2043.9488081495522,
+  "trades": 426,
+  "trade_win_%": 74.64788732394366,
+  "avg_trade_%": 3.588687220105006,
+  "from": "2026-04-16"
+ },
+ "worst": {
+  "longest_losing_streak_days": 7,
+  "max_drawdown_%": -19.363688166806327,
+  "drawdown_peak": "2022-08-30",
+  "recovered": "2022-11-11",
+  "drawdown_length_days": 53,
+  "worst_19day_%": -11.076810345223231,
+  "worst_19day_start": "2018-12-07",
+  "share_19day_negative_%": 2.220906129700918
+ }
+}
